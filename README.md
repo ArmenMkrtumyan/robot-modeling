@@ -28,7 +28,7 @@ From this repository's root, copy the package into a ROS workspace:
 
 ```bash
 mkdir -p ~/test_ws/src
-cp -rn tb_control ~/test_ws/src/
+cp -r tb_control ~/test_ws/src/
 source /opt/ros/jazzy/setup.bash
 cd ~/test_ws
 colcon build --packages-select tb_control
