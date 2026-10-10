@@ -11,8 +11,8 @@ Open-loop TurtleBot3 controllers using ROS 2 Jazzy and Gazebo Harmonic.
 
 ## Controllers
 
-- `tb_open_loop`: move at 0.1 m/s for 10 seconds, then stop.
-- `tb_accel`: accelerate for 4 seconds, cruise for 6 seconds,
+- `scenario_1`: move at 0.1 m/s for 10 seconds, then stop.
+- `scenario_2`: accelerate for 4 seconds, cruise for 6 seconds,
   decelerate for 4 seconds, then stop.
 
 Both scenarios travel 1 meter in a straight line.
