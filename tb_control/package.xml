@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>tb_control</name>
+  <version>0.0.0</version>
+  <description>Open-loop TurtleBot3 controllers for ENPM662 Project 0.</description>
+  <maintainer email="armenmkrtumyan2016@gmail.com">armen</maintainer>
+  <license>Proprietary</license>
+
+  <depend>rclpy</depend>
+  <depend>geometry_msgs</depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>
