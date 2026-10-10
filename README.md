@@ -73,19 +73,9 @@ Plotting is configured manually using the preferred ROS 2 plotting tool. In the 
 
 ## Confirmed installations
 
-The newer versions were confirmed with instructor
+The newer versions were confirmed with Dr. Monfaredi
 
-```bash
-codecaine@armens-macbook:~/Desktop/ENPM662$ lsb_release -a
-No LSB modules are available.
-Distributor ID:	Ubuntu
-Description:	Ubuntu 24.04.5 LTS
-Release:	24.04
-Codename:	noble
-codecaine@armens-macbook:~/Desktop/ENPM662$ git --version
-git version 2.43.0
-codecaine@armens-macbook:~/Desktop/ENPM662$ echo $ROS_DISTRO
-jazzy
-```
+<img width="816" height="380" alt="image" src="https://github.com/user-attachments/assets/c554930c-54ab-4f0a-9c29-056c97d3a83d" />
+
 <img width="1280" height="831" alt="telegram-cloud-photo-size-2-5354896110499078611-y" src="https://github.com/user-attachments/assets/55919a8d-b215-43d9-a6f1-70f5adcbd03f" />
 
