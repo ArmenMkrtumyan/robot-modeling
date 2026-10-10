@@ -66,3 +66,24 @@ ros2 run tb_control scenario_2 --ros-args -p use_sim_time:=true
 Plotting is configured manually using the preferred ROS 2 plotting tool. In the recordings, I used PlotJuggler.
 
 ## Recording links
+
+1. https://youtu.be/biZ4cJ4wgfA
+2. https://youtu.be/NzWgpH6yhMc
+3. https://youtu.be/2sTuRP-PURE
+
+## Confirmed installations
+
+The newer versions were confirmed with instructor
+
+```bash
+codecaine@armens-macbook:~/Desktop/ENPM662$ lsb_release -a
+No LSB modules are available.
+Distributor ID:	Ubuntu
+Description:	Ubuntu 24.04.5 LTS
+Release:	24.04
+Codename:	noble
+codecaine@armens-macbook:~/Desktop/ENPM662$ git --version
+git version 2.43.0
+codecaine@armens-macbook:~/Desktop/ENPM662$ echo $ROS_DISTRO
+jazzy
+```
