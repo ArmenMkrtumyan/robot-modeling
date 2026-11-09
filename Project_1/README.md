@@ -83,7 +83,7 @@ with **0.2486 m error in 112.62 simulation seconds**. New runs save results unde
 
 ## Submit
 
-Add your planned CAD examples, then commit and push `Project_1`.
+Commit and push `Project_1`.
 Submit `amkrtumy_Proj1.zip` containing `amkrtumy_Project1/` with these files;
 upload the native SolidWorks assembly and referenced parts separately as
 `assembly.zip`. Exclude workspace `build/`, `install/` and `log/` folders.
