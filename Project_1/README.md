@@ -81,9 +81,3 @@ from `/imu`; the train stops within 0.25 m of `(20,20)`. The recorded run finish
 with **0.2486 m error in 112.62 simulation seconds**. New runs save results under
 `~/.ros/car_goal_runs/`.
 
-## Submit
-
-Commit and push `Project_1`.
-Submit `amkrtumy_Proj1.zip` containing `amkrtumy_Project1/` with these files;
-upload the native SolidWorks assembly and referenced parts separately as
-`assembly.zip`. Exclude workspace `build/`, `install/` and `log/` folders.
