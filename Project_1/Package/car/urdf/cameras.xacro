@@ -1,0 +1,59 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://ros.org/wiki/xacro">
+  <!-- Initial ideal RGB model, not a calibration of physical camera hardware.
+       The sensor's +X looks out of the lens. The optical frame follows REP-103:
+       +Z forward, +X image-right, +Y image-down. Frames add no mass or geometry. -->
+  <xacro:macro name="car_rgb_camera" params="parent xyz:='0.019 0 0' roll:=0 width:=320 height:=240 rate:=10">
+    <!-- Keep the existing CAD camera mount as a distinct Gazebo link. Harmonic
+         otherwise treats cameras lumped into one trailer as a stereo array. -->
+    <gazebo reference="${parent}_joint">
+      <preserveFixedJoint>true</preserveFixedJoint>
+    </gazebo>
+    <link name="${parent}_frame"/>
+    <joint name="${parent}_sensor_joint" type="fixed">
+      <parent link="${parent}"/>
+      <child link="${parent}_frame"/>
+      <origin xyz="${xyz}" rpy="${roll} 0 0"/>
+    </joint>
+    <link name="${parent}_optical_frame"/>
+    <joint name="${parent}_optical_joint" type="fixed">
+      <parent link="${parent}_frame"/>
+      <child link="${parent}_optical_frame"/>
+      <origin xyz="0 0 0" rpy="${-pi/2} 0 ${-pi/2}"/>
+    </joint>
+    <gazebo reference="${parent}_frame">
+      <sensor name="${parent}_sensor" type="camera">
+        <always_on>true</always_on>
+        <update_rate>${rate}</update_rate>
+        <topic>/car/cameras/${parent}/image_raw</topic>
+        <camera>
+          <camera_info_topic>/car/cameras/${parent}/camera_info</camera_info_topic>
+          <optical_frame_id>${parent}_optical_frame</optical_frame_id>
+          <horizontal_fov>${pi/2}</horizontal_fov>
+          <image>
+            <width>${width}</width>
+            <height>${height}</height>
+            <format>R8G8B8</format>
+          </image>
+          <clip>
+            <near>0.02</near>
+            <far>50</far>
+          </clip>
+        </camera>
+      </sensor>
+    </gazebo>
+  </xacro:macro>
+
+  <!-- Side-camera meshes end at x=0.018 m: put the viewpoint 1 mm outside. -->
+  <xacro:car_rgb_camera parent="trail1_Lcam"/>
+  <xacro:car_rgb_camera parent="trail1_Rcam"/>
+  <xacro:car_rgb_camera parent="trail2_Lcam"/>
+  <xacro:car_rgb_camera parent="trail2_Rcam"/>
+  <xacro:car_rgb_camera parent="trail3_Lcam"/>
+  <!-- Undo the exported housing roll so image-up is trailer-up. -->
+  <xacro:car_rgb_camera parent="trail3_Rcam" roll="-1.5708"/>
+  <!-- Rear mesh is translated inside its CAD link; its lens is not at (0,0,0).
+       Translation is the common camera shape's COM offset from the rear COM. -->
+  <xacro:car_rgb_camera parent="trail3_rear_cam"
+      xyz="0.564844934555366 0.257011303075035 -0.150820751017353"/>
+</robot>

@@ -1,0 +1,1011 @@
+<?xml version="1.0" ?>
+<robot name="car" xmlns:xacro="http://ros.org/wiki/xacro">
+  <link name="dummy_link" />
+  <link name="base_link">
+    <inertial>
+      <origin xyz="-1.16374952341403E-07 -1.15209460888055E-07 6.624829035351E-08" rpy="0 0 0" />
+      <mass value="15.0476710471015" />
+      <inertia ixx="0.362408343023739" ixy="-5.37641064510774E-06" ixz="0.0119549566541321" iyy="1.14273809606209" iyz="1.58673031254057E-06" izz="1.30684723473267" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://car/meshes/base_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.698039215686274 0.698039215686274 0.698039215686274 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://car/meshes/base_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="dummy_joint" type="fixed">
+    <origin xyz="0 0 0" rpy="0 0 0" />
+    <parent link="dummy_link" />
+    <child link="base_link" />
+  </joint>
+  <link name="left_Fknuckle">
+    <inertial>
+      <origin xyz="1.7208E-13 0.017739 -0.13959" rpy="0 0 0" />
+      <mass value="1.3092" />
+      <inertia ixx="0.0062787" ixy="-2.9929E-19" ixz="4.4252E-20" iyy="0.0046621" iyz="0.0011139" izz="0.0018464" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://car/meshes/left_Fknuckle.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 0.94902 0.89804 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://car/meshes/left_Fknuckle.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="left_Fknuckle_joint" type="revolute">
+    <origin xyz="0.17871 0.1475 -0.0040446" rpy="0 0 0" />
+    <parent link="base_link" />
+    <child link="left_Fknuckle" />
+    <axis xyz="0 0 1" />
+    <limit lower="-0.61" upper="0.61" effort="50" velocity="2" />
+  </joint>
+  <link name="left_Fwheel">
+    <inertial>
+      <origin xyz="0 0.03794 0" rpy="0 0 0" />
+      <mass value="1.3833" />
+      <inertia ixx="0.0045246" ixy="-6.3189E-09" ixz="-1.4111E-14" iyy="0.0078495" iyz="-7.9817E-15" izz="0.0045246" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://car/meshes/left_Fwheel.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://car/meshes/left_Fwheel.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="left_Fwheel_joint" type="continuous">
+    <origin xyz="0 0.05456 -0.18755" rpy="3.1416 -0.80422 3.1416" />
+    <parent link="left_Fknuckle" />
+    <child link="left_Fwheel" />
+    <axis xyz="0 1 0" />
+  </joint>
+  <link name="lidar">
+    <inertial>
+      <origin xyz="-6.6613E-16 -5.5511E-17 0.015" rpy="0 0 0" />
+      <mass value="0.43087" />
+      <inertia ixx="0.00056013" ixy="-1.3698E-51" ixz="0" iyy="0.00056013" iyz="-8.7428E-37" izz="0.0010556" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://car/meshes/lidar.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://car/meshes/lidar.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="lidar_joint" type="fixed">
+    <origin xyz="0.22666 0 0.2084" rpy="0 0 0" />
+    <parent link="base_link" />
+    <child link="lidar" />
+    <axis xyz="0 0 0" />
+  </joint>
+  <link name="right_Fknuckle">
+    <inertial>
+      <origin xyz="-1.8452E-13 0.017739 -0.13959" rpy="0 0 0" />
+      <mass value="1.3092" />
+      <inertia ixx="0.0062787" ixy="1.4741E-15" ixz="-5.8654E-15" iyy="0.0046621" iyz="0.0011139" izz="0.0018464" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://car/meshes/right_Fknuckle.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 0.94902 0.89804 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://car/meshes/right_Fknuckle.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="right_Fknuckle_joint" type="revolute">
+    <origin xyz="0.17871 -0.1475 -0.0040446" rpy="0 0 3.1416" />
+    <parent link="base_link" />
+    <child link="right_Fknuckle" />
+    <axis xyz="0 0 -1" />
+    <limit lower="-0.61" upper="0.61" effort="50" velocity="2" />
+  </joint>
+  <link name="right_Fwheel">
+    <inertial>
+      <origin xyz="5.55111512312578E-17 -0.0379397140800742 -1.33226762955019E-15" rpy="0 0 0" />
+      <mass value="1.38332196277994" />
+      <inertia ixx="0.00452463018422153" ixy="2.19359333463788E-18" ixz="-8.99887803162969E-18" iyy="0.00784945611673675" iyz="-2.25673772949246E-18" izz="0.00452463018422154" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://car/meshes/right_Fwheel.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://car/meshes/right_Fwheel.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="right_Fwheel_joint" type="continuous">
+    <origin xyz="0 0.05456 -0.18755" rpy="0 1.2918 3.1416" />
+    <parent link="right_Fknuckle" />
+    <child link="right_Fwheel" />
+    <axis xyz="0 1 0" />
+  </joint>
+  <link name="left_Bwheel">
+    <inertial>
+      <origin xyz="-1.38777878078145E-16 0.0379397140786871 6.66133814775094E-16" rpy="0 0 0" />
+      <mass value="1.38332196277994" />
+      <inertia ixx="0.00452463762371056" ixy="1.41150494125201E-09" ixz="1.97624709348879E-09" iyy="0.00784946180965056" iyz="-3.43236105398209E-09" izz="0.00452463310805049" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://car/meshes/left_Bwheel.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://car/meshes/left_Bwheel.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="left_Bwheel_joint" type="continuous">
+    <origin xyz="-0.32788 0.20206 -0.19159" rpy="0 -1.5055 0" />
+    <parent link="base_link" />
+    <child link="left_Bwheel" />
+    <axis xyz="0 1 0" />
+  </joint>
+  <link name="right_Bwheel">
+    <inertial>
+      <origin xyz="5.55111512312578E-17 -0.0379397140800743 -2.22044604925031E-16" rpy="0 0 0" />
+      <mass value="1.38332196277994" />
+      <inertia ixx="0.00452463237764875" ixy="3.70054835506174E-09" ixz="-2.71698278458965E-10" iyy="0.00784946180965055" iyz="2.81763050512244E-10" izz="0.00452463835411229" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://car/meshes/right_Bwheel.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://car/meshes/right_Bwheel.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="right_Bwheel_joint" type="continuous">
+    <origin xyz="-0.32788 -0.20206 -0.19159" rpy="0 1.3294 0" />
+    <parent link="base_link" />
+    <child link="right_Bwheel" />
+    <axis xyz="0 1 0" />
+  </joint>
+  <link name="trail1">
+    <inertial>
+      <origin xyz="-0.56603 -5.3943E-07 0.058407" rpy="0 0 0" />
+      <mass value="4.9787" />
+      <inertia ixx="0.2111" ixy="-1.5119E-06" ixz="-0.088008" iyy="0.52676" iyz="-9.3115E-08" izz="0.511" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://car/meshes/trail1.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.69804 0.69804 0.69804 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://car/meshes/trail1.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="trail1_joint" type="revolute">
+    <origin xyz="-0.41298 0 0" rpy="0 0 0" />
+    <parent link="base_link" />
+    <child link="trail1" />
+    <axis xyz="0 0 1" />
+    <limit lower="-0.61" upper="0.61" effort="50" velocity="2" />
+  </joint>
+  <link name="trail1_FR_wheel">
+    <inertial>
+      <origin xyz="0 -0.0379397140800742 3.33066907387547E-16" rpy="0 0 0" />
+      <mass value="1.38332196277995" />
+      <inertia ixx="0.00452464245980972" ixy="-1.95262986861149E-09" ixz="-1.38930384850546E-09" iyy="0.00784946750260207" iyz="-6.00960263026991E-09" izz="0.0045246386353363" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://car/meshes/trail1_FR_wheel.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://car/meshes/trail1_FR_wheel.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="trail1_FR_wheel_joint" type="continuous">
+    <origin xyz="-0.39887 -0.26456 -0.1916" rpy="3.1416 -0.5093 3.1416" />
+    <parent link="trail1" />
+    <child link="trail1_FR_wheel" />
+    <axis xyz="0 1 0" />
+  </joint>
+  <link name="trail1_FL_wheel">
+    <inertial>
+      <origin xyz="0 0.037939714078687 -2.77555756156289E-16" rpy="0 0 0" />
+      <mass value="1.38332196277994" />
+      <inertia ixx="0.00452463981718015" ixy="5.11206654565632E-09" ixz="-2.2479636881882E-09" iyy="0.00784946750260202" iyz="3.71414361816842E-09" izz="0.00452464127796582" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://car/meshes/trail1_FL_wheel.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://car/meshes/trail1_FL_wheel.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="trail1_FL_wheel_joint" type="continuous">
+    <origin xyz="-0.39887 0.26456 -0.1916" rpy="0 -0.21917 0" />
+    <parent link="trail1" />
+    <child link="trail1_FL_wheel" />
+    <axis xyz="0 1 0" />
+  </joint>
+  <link name="trail1_BL_wheel">
+    <inertial>
+      <origin xyz="1.11022302462516E-16 0.037939714078687 -2.56739074444567E-16" rpy="0 0 0" />
+      <mass value="1.38332196277994" />
+      <inertia ixx="0.00452463981718016" ixy="5.11206654377433E-09" ixz="-2.24796368704979E-09" iyy="0.00784946750260204" iyz="3.71414361507647E-09" izz="0.00452464127796584" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://car/meshes/trail1_BL_wheel.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://car/meshes/trail1_BL_wheel.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="trail1_BL_wheel_joint" type="continuous">
+    <origin xyz="-0.90519 0.26456 -0.1916" rpy="0 -0.16124 0" />
+    <parent link="trail1" />
+    <child link="trail1_BL_wheel" />
+    <axis xyz="0 1 0" />
+  </joint>
+  <link name="trail1_BR_wheel">
+    <inertial>
+      <origin xyz="1.11022302462516E-16 -0.0379397140800743 -2.4980018054066E-16" rpy="0 0 0" />
+      <mass value="1.38332196277994" />
+      <inertia ixx="0.00452463981718017" ixy="5.11206654398199E-09" ixz="-2.24796368474586E-09" iyy="0.00784946750260205" iyz="3.71414361685721E-09" izz="0.00452464127796584" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://car/meshes/trail1_BR_wheel.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://car/meshes/trail1_BR_wheel.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="trail1_BR_wheel_joint" type="continuous">
+    <origin xyz="-0.90519 -0.26456 -0.1916" rpy="0 -0.089395 0" />
+    <parent link="trail1" />
+    <child link="trail1_BR_wheel" />
+    <axis xyz="0 1 0" />
+  </joint>
+  <link name="trail1_Lcam">
+    <inertial>
+      <origin xyz="0.00666021928456839 -1.11022302462516E-16 0" rpy="0 0 0" />
+      <mass value="0.00457615851239019" />
+      <inertia ixx="2.63994853223023E-07" ixy="-3.74508181511408E-23" ixz="-7.20062322849769E-25" iyy="2.2336305067434E-07" iyz="2.9656686565192E-22" izz="2.23363050674341E-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://car/meshes/trail1_Lcam.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://car/meshes/trail1_Lcam.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="trail1_Lcam_joint" type="fixed">
+    <origin xyz="-0.65802 0.255 0.058402" rpy="0 0 1.5708" />
+    <parent link="trail1" />
+    <child link="trail1_Lcam" />
+    <axis xyz="0 0 0" />
+  </joint>
+  <link name="trail1_Rcam">
+    <inertial>
+      <origin xyz="0.00666021928456834 0 0" rpy="0 0 0" />
+      <mass value="0.00457615851239019" />
+      <inertia ixx="2.63994853223023E-07" ixy="3.45125144074191E-23" ixz="1.25505881442455E-23" iyy="2.2336305067434E-07" iyz="-2.67362336080902E-22" izz="2.23363050674341E-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://car/meshes/trail1_Rcam.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://car/meshes/trail1_Rcam.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="trail1_Rcam_joint" type="fixed">
+    <origin xyz="-0.65802 -0.255 0.058402" rpy="0 0 -1.5708" />
+    <parent link="trail1" />
+    <child link="trail1_Rcam" />
+    <axis xyz="0 0 0" />
+  </joint>
+  <link name="trail2">
+    <inertial>
+      <origin xyz="-0.56603 -5.3943E-07 0.058407" rpy="0 0 0" />
+      <mass value="4.9787" />
+      <inertia ixx="0.2111" ixy="-1.5119E-06" ixz="-0.088008" iyy="0.52676" iyz="-9.3115E-08" izz="0.511" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://car/meshes/trail2.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.69804 0.69804 0.69804 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://car/meshes/trail2.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="trail2_joint" type="revolute">
+    <origin xyz="-1.1294 -0.00087032 0" rpy="0 0 0" />
+    <parent link="trail1" />
+    <child link="trail2" />
+    <axis xyz="0 0 1" />
+    <limit lower="-0.61" upper="0.61" effort="50" velocity="2" />
+  </joint>
+  <link name="trail2_FL_wheel">
+    <inertial>
+      <origin xyz="-5.55111512312578E-17 0.0379397140786872 -3.33066907387547E-16" rpy="0 0 0" />
+      <mass value="1.38332196277994" />
+      <inertia ixx="0.0045246376237434" ixy="1.41150949410823E-09" ixz="-1.97625623104983E-09" iyy="0.00784946180967981" iyz="3.4323742302889E-09" izz="0.00452463310805956" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://car/meshes/trail2_FL_wheel.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://car/meshes/trail2_FL_wheel.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="trail2_FL_wheel_joint" type="continuous">
+    <origin xyz="-0.39887 0.26456 -0.1916" rpy="0 -0.053432 0" />
+    <parent link="trail2" />
+    <child link="trail2_FL_wheel" />
+    <axis xyz="0 1 0" />
+  </joint>
+  <link name="trail2_FR_wheel">
+    <inertial>
+      <origin xyz="1.66533453693773E-16 -0.0379397140800742 1.80411241501588E-16" rpy="0 0 0" />
+      <mass value="1.38332196277994" />
+      <inertia ixx="0.00452464245980971" ixy="-1.95262986890103E-09" ixz="-1.38930385143281E-09" iyy="0.00784946750260204" iyz="-6.0096026300113E-09" izz="0.00452463863533629" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://car/meshes/trail2_FR_wheel.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://car/meshes/trail2_FR_wheel.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="trail2_FR_wheel_joint" type="continuous">
+    <origin xyz="-0.39887 -0.26456 -0.1916" rpy="3.1416 -0.51133 3.1416" />
+    <parent link="trail2" />
+    <child link="trail2_FR_wheel" />
+    <axis xyz="0 1 0" />
+  </joint>
+  <link name="trail2_BL_wheel">
+    <inertial>
+      <origin xyz="1.1102E-16 0.03794 -6.6613E-16" rpy="0 0 0" />
+      <mass value="1.3833" />
+      <inertia ixx="0.0045246" ixy="3.7005E-09" ixz="-2.717E-10" iyy="0.0078495" iyz="2.8176E-10" izz="0.0045246" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://car/meshes/trail2_BL_wheel.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://car/meshes/trail2_BL_wheel.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="trail2_BL_wheel_joint" type="continuous">
+    <origin xyz="-0.90519 0.26456 -0.1916" rpy="0 -0.23604 0" />
+    <parent link="trail2" />
+    <child link="trail2_BL_wheel" />
+    <axis xyz="0 1 0" />
+  </joint>
+  <link name="trail_BR_wheel">
+    <inertial>
+      <origin xyz="0 -0.0379397140800742 -3.33066907387547E-16" rpy="0 0 0" />
+      <mass value="1.38332196277994" />
+      <inertia ixx="0.00452463981718015" ixy="5.11206654546978E-09" ixz="-2.24796368783584E-09" iyy="0.00784946750260203" iyz="3.71414361706729E-09" izz="0.00452464127796583" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://car/meshes/trail_BR_wheel.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://car/meshes/trail_BR_wheel.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="trail2_BR_wheel_joint" type="continuous">
+    <origin xyz="-0.90519 -0.26456 -0.1916" rpy="0 -0.087361 0" />
+    <parent link="trail2" />
+    <child link="trail_BR_wheel" />
+    <axis xyz="0 1 0" />
+  </joint>
+  <link name="trail2_Lcam">
+    <inertial>
+      <origin xyz="0.00666021928456828 1.11022302462516E-16 0" rpy="0 0 0" />
+      <mass value="0.00457615851239019" />
+      <inertia ixx="2.63994853223023E-07" ixy="-3.51889921167834E-23" ixz="-4.15915475531101E-24" iyy="2.2336305067434E-07" iyz="2.79270566943835E-22" izz="2.23363050674341E-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://car/meshes/trail2_Lcam.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://car/meshes/trail2_Lcam.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="trail2_Lcam_joint" type="fixed">
+    <origin xyz="-0.65802 0.255 0.058402" rpy="0 0 1.5708" />
+    <parent link="trail2" />
+    <child link="trail2_Lcam" />
+    <axis xyz="0 0 0" />
+  </joint>
+  <link name="trail2_Rcam">
+    <inertial>
+      <origin xyz="0.0066602 0 5.5511E-17" rpy="0 0 0" />
+      <mass value="0.0045762" />
+      <inertia ixx="2.6399E-07" ixy="1.6625E-23" ixz="1.1997E-23" iyy="2.2336E-07" iyz="-2.9224E-22" izz="2.2336E-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://car/meshes/trail2_Rcam.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://car/meshes/trail2_Rcam.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="trail2_Rcam_joint" type="fixed">
+    <origin xyz="-0.65802 -0.255 0.058402" rpy="0 0 -1.5708" />
+    <parent link="trail2" />
+    <child link="trail2_Rcam" />
+    <axis xyz="0 0 0" />
+  </joint>
+  <link name="trail3">
+    <inertial>
+      <origin xyz="-0.566030074935153 -5.39434612756295E-07 0.0584071724642144" rpy="0 0 0" />
+      <mass value="4.97871071165208" />
+      <inertia ixx="0.211098624541767" ixy="-1.51194382365364E-06" ixz="-0.0880079594037839" iyy="0.526759590258154" iyz="-9.31154025636089E-08" izz="0.51099638078037" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://car/meshes/trail3.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.698039215686274 0.698039215686274 0.698039215686274 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://car/meshes/trail3.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="trail3_joint" type="revolute">
+    <origin xyz="-1.1294 -0.00087032 0" rpy="0 0 0" />
+    <parent link="trail2" />
+    <child link="trail3" />
+    <axis xyz="0 0 1" />
+    <limit lower="-0.61" upper="0.61" effort="50" velocity="2" />
+  </joint>
+  <link name="trail3_FL_wheel">
+    <inertial>
+      <origin xyz="2.22044604925031E-16 0.0379397140786871 -2.77555756156289E-16" rpy="0 0 0" />
+      <mass value="1.38332196277994" />
+      <inertia ixx="0.00452463981718016" ixy="5.1120665449513E-09" ixz="-2.24796368092405E-09" iyy="0.00784946750260203" iyz="3.71414361670353E-09" izz="0.00452464127796583" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://car/meshes/trail3_FL_wheel.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://car/meshes/trail3_FL_wheel.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="trail3_FL_wheel_joint" type="continuous">
+    <origin xyz="-0.39887 0.26456 -0.1916" rpy="0 -0.21917 0" />
+    <parent link="trail3" />
+    <child link="trail3_FL_wheel" />
+    <axis xyz="0 1 0" />
+  </joint>
+  <link name="trail3_FR_wheel">
+    <inertial>
+      <origin xyz="6.66133814775094E-16 -0.0379397140800742 3.33066907387547E-16" rpy="0 0 0" />
+      <mass value="1.38332196277994" />
+      <inertia ixx="0.00452464245980971" ixy="-1.952629870097E-09" ixz="-1.38930385468541E-09" iyy="0.00784946750260205" iyz="-6.00960263035786E-09" izz="0.0045246386353363" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://car/meshes/trail3_FR_wheel.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://car/meshes/trail3_FR_wheel.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="trail3_FR_wheel_joint" type="continuous">
+    <origin xyz="-0.39887 -0.26456 -0.1916" rpy="3.1416 -0.5093 3.1416" />
+    <parent link="trail3" />
+    <child link="trail3_FR_wheel" />
+    <axis xyz="0 1 0" />
+  </joint>
+  <link name="trail3_BL_wheel">
+    <inertial>
+      <origin xyz="-6.66133814775094E-16 0.0379397140786872 -3.60822483003176E-16" rpy="0 0 0" />
+      <mass value="1.38332196277995" />
+      <inertia ixx="0.00452463981715332" ixy="5.11207592921997E-09" ixz="2.24795493664379E-09" iyy="0.00784946750260206" iyz="-3.71413070287362E-09" izz="0.00452464127799269" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://car/meshes/trail3_BL_wheel.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://car/meshes/trail3_BL_wheel.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="trail3_BL_wheel_joint" type="continuous">
+    <origin xyz="-0.90519 0.26456 -0.1916" rpy="0 0.088656 0" />
+    <parent link="trail3" />
+    <child link="trail3_BL_wheel" />
+    <axis xyz="0 1 0" />
+  </joint>
+  <link name="trail3_BR_wheel">
+    <inertial>
+      <origin xyz="1.11022302462516E-15 -0.0379397140800742 -6.10622663543836E-16" rpy="0 0 0" />
+      <mass value="1.38332196277993" />
+      <inertia ixx="0.00452463981718014" ixy="5.11206654825016E-09" ixz="-2.2479636779696E-09" iyy="0.00784946750260201" iyz="3.71414362309341E-09" izz="0.00452464127796582" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://car/meshes/trail3_BR_wheel.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://car/meshes/trail3_BR_wheel.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="trail3_BR_wheel_joint" type="continuous">
+    <origin xyz="-0.90519 -0.26456 -0.1916" rpy="0 -0.089395 0" />
+    <parent link="trail3" />
+    <child link="trail3_BR_wheel" />
+    <axis xyz="0 1 0" />
+  </joint>
+  <link name="trail3_Lcam">
+    <inertial>
+      <origin xyz="0.00666021928456839 0 0" rpy="0 0 0" />
+      <mass value="0.00457615851239019" />
+      <inertia ixx="2.63994853223023E-07" ixy="1.18136728874712E-22" ixz="1.3152413505859E-23" iyy="2.2336305067434E-07" iyz="-8.22085711677756E-22" izz="2.23363050674341E-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://car/meshes/trail3_Lcam.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://car/meshes/trail3_Lcam.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="trail3_Lcam_joint" type="fixed">
+    <origin xyz="-0.65802 0.255 0.058402" rpy="0 0 1.5708" />
+    <parent link="trail3" />
+    <child link="trail3_Lcam" />
+    <axis xyz="0 0 0" />
+  </joint>
+  <link name="trail3_Rcam">
+    <inertial>
+      <origin xyz="0.00666021928456833 5.55111512312578E-17 0" rpy="0 0 0" />
+      <mass value="0.00457615851239019" />
+      <inertia ixx="2.63994853223023E-07" ixy="3.18941015861349E-24" ixz="-1.06481112993278E-22" iyy="2.23363050674341E-07" iyz="-8.11461732970461E-22" izz="2.2336305067434E-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://car/meshes/trail3_Rcam.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://car/meshes/trail3_Rcam.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="trail3_Rcam_joint" type="fixed">
+    <origin xyz="-0.65802 -0.255 0.058402" rpy="1.5708 0 -1.5708" />
+    <parent link="trail3" />
+    <child link="trail3_Rcam" />
+    <axis xyz="0 0 0" />
+  </joint>
+  <link name="trail3_rear_cam">
+    <inertial>
+      <origin xyz="0.552505153839934 0.257011303075035 -0.150820751017353" rpy="0 0 0" />
+      <mass value="0.00457615851239017" />
+      <inertia ixx="2.63994853223023E-07" ixy="2.54115555532494E-23" ixz="-5.38559154144757E-20" iyy="2.23363050674337E-07" iyz="4.36955055205777E-24" izz="2.23363050674337E-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://car/meshes/trail3_rear_cam.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://car/meshes/trail3_rear_cam.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="trail3_rear_cam_joint" type="fixed">
+    <origin xyz="-0.65802 0.255 0.058402" rpy="0 0 3.1416" />
+    <parent link="trail3" />
+    <child link="trail3_rear_cam" />
+    <axis xyz="0 0 0" />
+  </joint>
+  <xacro:arg name="controllers_file" default="$(find car)/config/control.yaml" />
+  <ros2_control name="GazeboSimSystem" type="system">
+    <hardware>
+      <plugin>gz_ros2_control/GazeboSimSystem</plugin>
+    </hardware>
+    <joint name="left_Fknuckle_joint">
+      <command_interface name="position">
+        <param name="min">-0.61</param>
+        <param name="max">0.61</param>
+      </command_interface>
+      <state_interface name="position">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="left_Fwheel_joint">
+      <command_interface name="velocity" />
+      <state_interface name="position">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="right_Fknuckle_joint">
+      <command_interface name="position">
+        <param name="min">-0.61</param>
+        <param name="max">0.61</param>
+      </command_interface>
+      <state_interface name="position">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="right_Fwheel_joint">
+      <command_interface name="velocity" />
+      <state_interface name="position">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="left_Bwheel_joint">
+      <command_interface name="velocity" />
+      <state_interface name="position">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="right_Bwheel_joint">
+      <command_interface name="velocity" />
+      <state_interface name="position">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="trail1_joint">
+      <state_interface name="position">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="trail1_FR_wheel_joint">
+      <state_interface name="position">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="trail1_FL_wheel_joint">
+      <state_interface name="position">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="trail1_BL_wheel_joint">
+      <state_interface name="position">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="trail1_BR_wheel_joint">
+      <state_interface name="position">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="trail2_joint">
+      <state_interface name="position">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="trail2_FL_wheel_joint">
+      <state_interface name="position">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="trail2_FR_wheel_joint">
+      <state_interface name="position">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="trail2_BL_wheel_joint">
+      <state_interface name="position">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="trail2_BR_wheel_joint">
+      <state_interface name="position">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="trail3_joint">
+      <state_interface name="position">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="trail3_FL_wheel_joint">
+      <state_interface name="position">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="trail3_FR_wheel_joint">
+      <state_interface name="position">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="trail3_BL_wheel_joint">
+      <state_interface name="position">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="trail3_BR_wheel_joint">
+      <state_interface name="position">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="velocity" />
+    </joint>
+  </ros2_control>
+  <gazebo>
+    <plugin filename="libgz_ros2_control-system.so" name="gz_ros2_control::GazeboSimROS2ControlPlugin">
+      <parameters>$(arg controllers_file)</parameters>
+      <hold_joints>true</hold_joints>
+    </plugin>
+  </gazebo>
+  <gazebo>
+    <plugin filename="gz-sim-odometry-publisher-system" name="gz::sim::systems::OdometryPublisher">
+      <odom_frame>odom</odom_frame>
+      <robot_base_frame>dummy_link</robot_base_frame>
+      <odom_topic>/car/odometry</odom_topic>
+      <tf_topic>/car/pose_tf</tf_topic>
+      <odom_publish_frequency>50</odom_publish_frequency>
+      <dimensions>3</dimensions>
+      <gaussian_noise>0.0</gaussian_noise>
+    </plugin>
+  </gazebo>
+  <xacro:include filename="sensors.xacro" />
+  <xacro:include filename="cameras.xacro" />
+</robot>

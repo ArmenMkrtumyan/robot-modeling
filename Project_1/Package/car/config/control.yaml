@@ -1,0 +1,45 @@
+# ROS 2 Jazzy / Gazebo Harmonic controllers for the full car assembly.
+# Command arrays follow the joint order listed below.
+controller_manager:
+  ros__parameters:
+    update_rate: 1000  # Hz; matches the world's 0.001 s physics step.
+    use_sim_time: true
+
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+    velocity_controller:
+      type: velocity_controllers/JointGroupVelocityController
+
+    position_controller:
+      type: position_controllers/JointGroupPositionController
+
+joint_state_broadcaster:
+  ros__parameters:
+    use_sim_time: true
+    # Publish all available joint states, including passive trailer joints.
+    use_local_topics: false
+
+velocity_controller:
+  ros__parameters:
+    use_sim_time: true
+    # /velocity_controller/commands: [front left, front right, rear left, rear right]
+    # Units: rad/s. All four wheel axes have the same sign convention.
+    joints:
+      - left_Fwheel_joint
+      - right_Fwheel_joint
+      - left_Bwheel_joint
+      - right_Bwheel_joint
+
+position_controller:
+  ros__parameters:
+    use_sim_time: true
+    # /position_controller/commands: [front left steering, front right steering]
+    # Units: rad. CAD limits are [-0.61, 0.61] on each steering joint.
+    # Left axis is +Z, right axis is -Z: a left turn uses [+angle, -angle].
+    # Direct equal-angle driving uses [+angle, -angle], with no inner/outer solver.
+    joints:
+      - left_Fknuckle_joint
+      - right_Fknuckle_joint
+
+# Trailer wheels and hitches are passive and have no command controller.

@@ -1,0 +1,64 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://ros.org/wiki/xacro">
+  <!-- The CAD LiDAR housing spans z=0..0.03 m in its existing link frame.
+       This massless measurement frame puts the scan at its mid-plane. -->
+  <link name="lidar_scan_frame"/>
+  <joint name="lidar_scan_joint" type="fixed">
+    <parent link="lidar"/>
+    <child link="lidar_scan_frame"/>
+    <origin xyz="0 0 0.015" rpy="0 0 0"/>
+  </joint>
+
+  <gazebo reference="lidar_scan_frame">
+    <sensor name="car_lidar" type="gpu_lidar">
+      <always_on>true</always_on>
+      <visualize>true</visualize>
+      <update_rate>5</update_rate>
+      <topic>/car/scan</topic>
+      <lidar>
+        <scan>
+          <horizontal>
+            <samples>360</samples>
+            <resolution>1</resolution>
+            <!-- One-degree rays over a full circle, without a duplicate endpoint. -->
+            <min_angle>-3.141592653589793</min_angle>
+            <max_angle>3.12413936106985</max_angle>
+          </horizontal>
+          <vertical>
+            <samples>1</samples>
+            <resolution>1</resolution>
+            <min_angle>0</min_angle>
+            <max_angle>0</max_angle>
+          </vertical>
+        </scan>
+        <range>
+          <min>0.12</min>
+          <max>3.5</max>
+          <resolution>0.015</resolution>
+        </range>
+        <noise>
+          <type>gaussian</type>
+          <mean>0</mean>
+          <stddev>0.01</stddev>
+        </noise>
+      </lidar>
+    </sensor>
+  </gazebo>
+
+  <!-- Base attitude and rates; no mass, geometry or extra actuator is added. -->
+  <gazebo reference="base_link">
+    <sensor name="car_imu" type="imu">
+      <always_on>true</always_on>
+      <update_rate>100</update_rate>
+      <topic>/car/imu</topic>
+      <imu>
+        <enable_orientation>true</enable_orientation>
+        <!-- Match the absolute world/odom heading instead of zeroing yaw on startup. -->
+        <orientation_reference_frame>
+          <localization>CUSTOM</localization>
+          <custom_rpy parent_frame="world">0 0 0</custom_rpy>
+        </orientation_reference_frame>
+      </imu>
+    </sensor>
+  </gazebo>
+</robot>

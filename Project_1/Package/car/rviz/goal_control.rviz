@@ -1,0 +1,147 @@
+# Absolute odom view for goal control; normal car_sim.rviz is unchanged.
+Panels:
+- Class: rviz_common/Displays
+  Name: Displays
+- Class: rviz_common/Views
+  Name: Views
+- Class: rviz_common/Time
+  Name: Time
+Visualization Manager:
+  Class: ''
+  Displays:
+  - Class: rviz_default_plugins/Grid
+    Name: Grid
+    Enabled: true
+    Value: true
+    Alpha: 0.5
+    Cell Size: 1.0
+    Plane Cell Count: 80
+    Color: 160; 160; 164
+    Plane: XY
+    Reference Frame: <Fixed Frame>
+    Offset:
+      X: 0
+      Y: 0
+      Z: 0
+  - Class: rviz_default_plugins/RobotModel
+    Name: RobotModel
+    Enabled: true
+    Value: true
+    Alpha: 1
+    Visual Enabled: true
+    Collision Enabled: false
+    Description Source: Topic
+    Description Topic:
+      Value: /robot_description
+      Depth: 1
+      Durability Policy: Transient Local
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+    TF Prefix: ''
+    Update Interval: 0
+    Links:
+      All Links Enabled: true
+      Expand Tree: false
+  - Class: rviz_default_plugins/LaserScan
+    Name: LaserScan
+    Enabled: true
+    Value: true
+    Topic:
+      Value: /scan
+      Depth: 5
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Reliability Policy: Best Effort
+    Alpha: 1
+    Color Transformer: FlatColor
+    Color: 0; 255; 128
+    Position Transformer: XYZ
+    Style: Flat Squares
+    Size (m): 0.03
+    Decay Time: 0
+    Use Fixed Frame: true
+  - Class: rviz_default_plugins/Image
+    Name: Camera (select a topic)
+    Enabled: true
+    Value: true
+    Topic:
+      Value: /cameras/trail1_Lcam/image_raw
+      Depth: 2
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Reliability Policy: Best Effort
+    Normalize Range: true
+    Min Value: 0
+    Max Value: 1
+    Median window: 5
+  - Class: rviz_default_plugins/TF
+    Name: TF
+    Enabled: false
+    Value: false
+    Show Axes: true
+    Show Arrows: false
+    Show Names: false
+    Marker Scale: 0.15
+  - Class: rviz_default_plugins/Path
+    Name: Measured trajectory
+    Enabled: true
+    Value: true
+    Topic:
+      Value: /goal_control/path
+      Depth: 1
+      Durability Policy: Transient Local
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+    Line Style: Lines
+    Line Width: 0.04
+    Color: 255; 185; 60
+    Alpha: 1.0
+    Buffer Length: 1
+  - Class: rviz_default_plugins/Pose
+    Name: Goal (odom)
+    Enabled: true
+    Value: true
+    Topic:
+      Value: /goal_control/goal
+      Depth: 1
+      Durability Policy: Transient Local
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+    Shape: Arrow
+    Color: 255; 60; 60
+    Alpha: 1.0
+  Enabled: true
+  Global Options:
+    Background Color: 48; 48; 48
+    Fixed Frame: odom
+    Frame Rate: 30
+  Name: root
+  Tools:
+  - Class: rviz_default_plugins/Interact
+  - Class: rviz_default_plugins/MoveCamera
+  - Class: rviz_default_plugins/Select
+  - Class: rviz_default_plugins/FocusCamera
+  - Class: rviz_default_plugins/Measure
+  Transformation:
+    Current:
+      Class: rviz_default_plugins/TF
+  Value: true
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Name: Current View
+      Value: Orbit (rviz)
+      Target Frame: <Fixed Frame>
+      Distance: 40
+      Focal Point:
+        X: 10
+        Y: 10
+        Z: 0
+      Pitch: 1.15
+      Yaw: -0.8
+      Near Clip Distance: 0.01
+Window Geometry:
+  Width: 1280
+  Height: 800
+  Hide Left Dock: false
+  Hide Right Dock: false

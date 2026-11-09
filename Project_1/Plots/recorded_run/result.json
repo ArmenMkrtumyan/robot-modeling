@@ -1,0 +1,51 @@
+{
+  "passed": true,
+  "status": "reached",
+  "goal_odom": [
+    20.0,
+    20.0
+  ],
+  "tolerance_m": 0.25,
+  "settings": {
+    "goal_x": 20.0,
+    "goal_y": 20.0,
+    "kp_distance": 1.0,
+    "kp_heading": 0.75,
+    "max_wheel_speed": 3.0,
+    "max_steering": 0.5,
+    "min_turn_radius": 3.0,
+    "tolerance": 0.25,
+    "startup_timeout": 300.0,
+    "odom_timeout": 5.0,
+    "imu_timeout": 5.0,
+    "max_duration": 600.0
+  },
+  "start_pose": [
+    9.227482879349539e-08,
+    -7.8843259445272e-07,
+    -3.7464409488790965e-07
+  ],
+  "start_imu_yaw_rad": -3.748172780316855e-07,
+  "feedback_topics": {
+    "position": "/odom",
+    "heading": "/imu"
+  },
+  "steering_limit_rad": 0.16728521039213762,
+  "command_topics": [
+    "/velocity_controller/commands",
+    "/position_controller/commands"
+  ],
+  "final_pose": [
+    19.828536849457173,
+    19.82003292503661,
+    0.8085789134239859
+  ],
+  "final_distance_m": 0.2485714385542928,
+  "final_imu_yaw_rad": 0.8085789134239859,
+  "elapsed_sim_s": 112.62,
+  "controllers": {
+    "position_controller": "active",
+    "velocity_controller": "active",
+    "joint_state_broadcaster": "active"
+  }
+}

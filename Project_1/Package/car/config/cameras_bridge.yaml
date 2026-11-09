@@ -1,0 +1,127 @@
+# RGB images and matching intrinsics, Gazebo -> ROS, using ROS optical frames.
+# Separate from the established scan/IMU and clock/odometry bridges.
+- ros_topic_name: /cameras/trail1_Lcam/image_raw
+  gz_topic_name: /car/cameras/trail1_Lcam/image_raw
+  ros_type_name: sensor_msgs/msg/Image
+  gz_type_name: gz.msgs.Image
+  direction: GZ_TO_ROS
+  lazy: true
+  qos_profile: SENSOR_DATA
+  frame_id: trail1_Lcam_optical_frame
+
+- ros_topic_name: /cameras/trail1_Lcam/camera_info
+  gz_topic_name: /car/cameras/trail1_Lcam/camera_info
+  ros_type_name: sensor_msgs/msg/CameraInfo
+  gz_type_name: gz.msgs.CameraInfo
+  direction: GZ_TO_ROS
+  lazy: true
+  qos_profile: SENSOR_DATA
+  frame_id: trail1_Lcam_optical_frame
+
+- ros_topic_name: /cameras/trail1_Rcam/image_raw
+  gz_topic_name: /car/cameras/trail1_Rcam/image_raw
+  ros_type_name: sensor_msgs/msg/Image
+  gz_type_name: gz.msgs.Image
+  direction: GZ_TO_ROS
+  lazy: true
+  qos_profile: SENSOR_DATA
+  frame_id: trail1_Rcam_optical_frame
+
+- ros_topic_name: /cameras/trail1_Rcam/camera_info
+  gz_topic_name: /car/cameras/trail1_Rcam/camera_info
+  ros_type_name: sensor_msgs/msg/CameraInfo
+  gz_type_name: gz.msgs.CameraInfo
+  direction: GZ_TO_ROS
+  lazy: true
+  qos_profile: SENSOR_DATA
+  frame_id: trail1_Rcam_optical_frame
+
+- ros_topic_name: /cameras/trail2_Lcam/image_raw
+  gz_topic_name: /car/cameras/trail2_Lcam/image_raw
+  ros_type_name: sensor_msgs/msg/Image
+  gz_type_name: gz.msgs.Image
+  direction: GZ_TO_ROS
+  lazy: true
+  qos_profile: SENSOR_DATA
+  frame_id: trail2_Lcam_optical_frame
+
+- ros_topic_name: /cameras/trail2_Lcam/camera_info
+  gz_topic_name: /car/cameras/trail2_Lcam/camera_info
+  ros_type_name: sensor_msgs/msg/CameraInfo
+  gz_type_name: gz.msgs.CameraInfo
+  direction: GZ_TO_ROS
+  lazy: true
+  qos_profile: SENSOR_DATA
+  frame_id: trail2_Lcam_optical_frame
+
+- ros_topic_name: /cameras/trail2_Rcam/image_raw
+  gz_topic_name: /car/cameras/trail2_Rcam/image_raw
+  ros_type_name: sensor_msgs/msg/Image
+  gz_type_name: gz.msgs.Image
+  direction: GZ_TO_ROS
+  lazy: true
+  qos_profile: SENSOR_DATA
+  frame_id: trail2_Rcam_optical_frame
+
+- ros_topic_name: /cameras/trail2_Rcam/camera_info
+  gz_topic_name: /car/cameras/trail2_Rcam/camera_info
+  ros_type_name: sensor_msgs/msg/CameraInfo
+  gz_type_name: gz.msgs.CameraInfo
+  direction: GZ_TO_ROS
+  lazy: true
+  qos_profile: SENSOR_DATA
+  frame_id: trail2_Rcam_optical_frame
+
+- ros_topic_name: /cameras/trail3_Lcam/image_raw
+  gz_topic_name: /car/cameras/trail3_Lcam/image_raw
+  ros_type_name: sensor_msgs/msg/Image
+  gz_type_name: gz.msgs.Image
+  direction: GZ_TO_ROS
+  lazy: true
+  qos_profile: SENSOR_DATA
+  frame_id: trail3_Lcam_optical_frame
+
+- ros_topic_name: /cameras/trail3_Lcam/camera_info
+  gz_topic_name: /car/cameras/trail3_Lcam/camera_info
+  ros_type_name: sensor_msgs/msg/CameraInfo
+  gz_type_name: gz.msgs.CameraInfo
+  direction: GZ_TO_ROS
+  lazy: true
+  qos_profile: SENSOR_DATA
+  frame_id: trail3_Lcam_optical_frame
+
+- ros_topic_name: /cameras/trail3_Rcam/image_raw
+  gz_topic_name: /car/cameras/trail3_Rcam/image_raw
+  ros_type_name: sensor_msgs/msg/Image
+  gz_type_name: gz.msgs.Image
+  direction: GZ_TO_ROS
+  lazy: true
+  qos_profile: SENSOR_DATA
+  frame_id: trail3_Rcam_optical_frame
+
+- ros_topic_name: /cameras/trail3_Rcam/camera_info
+  gz_topic_name: /car/cameras/trail3_Rcam/camera_info
+  ros_type_name: sensor_msgs/msg/CameraInfo
+  gz_type_name: gz.msgs.CameraInfo
+  direction: GZ_TO_ROS
+  lazy: true
+  qos_profile: SENSOR_DATA
+  frame_id: trail3_Rcam_optical_frame
+
+- ros_topic_name: /cameras/trail3_rear_cam/image_raw
+  gz_topic_name: /car/cameras/trail3_rear_cam/image_raw
+  ros_type_name: sensor_msgs/msg/Image
+  gz_type_name: gz.msgs.Image
+  direction: GZ_TO_ROS
+  lazy: true
+  qos_profile: SENSOR_DATA
+  frame_id: trail3_rear_cam_optical_frame
+
+- ros_topic_name: /cameras/trail3_rear_cam/camera_info
+  gz_topic_name: /car/cameras/trail3_rear_cam/camera_info
+  ros_type_name: sensor_msgs/msg/CameraInfo
+  gz_type_name: gz.msgs.CameraInfo
+  direction: GZ_TO_ROS
+  lazy: true
+  qos_profile: SENSOR_DATA
+  frame_id: trail3_rear_cam_optical_frame

@@ -1,0 +1,3864 @@
+<?xml version='1.0' encoding='utf-8'?>
+<sdf version="1.9">
+  <world name="empty">
+    <physics name="physics" type="ignored">
+      <max_step_size>.001</max_step_size>
+      <real_time_factor>1</real_time_factor>
+    </physics>
+    <gravity>0 0 -9.81</gravity>
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics" />
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands" />
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster" />
+    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+    <plugin filename="gz-sim-imu-system" name="gz::sim::systems::Imu" />
+    <scene>
+      <ambient>.53 .56 .59 1</ambient>
+      <background>.64 .76 .83 1</background>
+      <shadows>true</shadows>
+      <grid>false</grid>
+    </scene>
+    <light type="directional" name="afternoon_sun">
+      <pose>0 0 15 0 0 0</pose>
+      <cast_shadows>true</cast_shadows>
+      <diffuse>.98 .87 .70 1</diffuse>
+      <specular>.20 .18 .14 1</specular>
+      <direction>.4 .3 -.86</direction>
+    </light>
+    <gui fullscreen="false">
+      <plugin filename="MinimalScene" name="3D View">
+        <gz-gui>
+          <title>3D View</title>
+          <property type="bool" key="showTitleBar">false</property>
+          <property type="string" key="state">docked</property>
+        </gz-gui>
+        <engine>ogre2</engine>
+        <scene>scene</scene>
+        <ambient_light>.53 .56 .59</ambient_light>
+        <background_color>.64 .76 .83</background_color>
+        <camera_pose>-24 -35 45 0 0.659848426289 0.80978357257</camera_pose>
+      </plugin>
+      <plugin filename="EntityContextMenuPlugin" name="Entity context menu">
+        <gz-gui>
+          <property key="state" type="string">floating</property>
+          <property key="width" type="double">5</property>
+          <property key="height" type="double">5</property>
+          <property key="showTitleBar" type="bool">false</property>
+        </gz-gui>
+      </plugin>
+      <plugin filename="GzSceneManager" name="Scene Manager">
+        <gz-gui>
+          <property key="resizable" type="bool">false</property>
+          <property key="width" type="double">5</property>
+          <property key="height" type="double">5</property>
+          <property key="state" type="string">floating</property>
+          <property key="showTitleBar" type="bool">false</property>
+        </gz-gui>
+      </plugin>
+      <plugin filename="InteractiveViewControl" name="Interactive view control">
+        <gz-gui>
+          <property key="resizable" type="bool">false</property>
+          <property key="width" type="double">5</property>
+          <property key="height" type="double">5</property>
+          <property key="state" type="string">floating</property>
+          <property key="showTitleBar" type="bool">false</property>
+        </gz-gui>
+      </plugin>
+      <plugin filename="CameraTracking" name="Camera Tracking">
+        <gz-gui>
+          <property key="resizable" type="bool">false</property>
+          <property key="width" type="double">5</property>
+          <property key="height" type="double">5</property>
+          <property key="state" type="string">floating</property>
+          <property key="showTitleBar" type="bool">false</property>
+        </gz-gui>
+      </plugin>
+      <plugin filename="MarkerManager" name="Marker manager">
+        <gz-gui>
+          <property key="resizable" type="bool">false</property>
+          <property key="width" type="double">5</property>
+          <property key="height" type="double">5</property>
+          <property key="state" type="string">floating</property>
+          <property key="showTitleBar" type="bool">false</property>
+        </gz-gui>
+      </plugin>
+      <plugin filename="SelectEntities" name="Select Entities">
+        <gz-gui>
+          <property key="resizable" type="bool">false</property>
+          <property key="width" type="double">5</property>
+          <property key="height" type="double">5</property>
+          <property key="state" type="string">floating</property>
+          <property key="showTitleBar" type="bool">false</property>
+        </gz-gui>
+      </plugin>
+      <plugin filename="Spawn" name="Spawn Entities">
+        <gz-gui>
+          <property key="resizable" type="bool">false</property>
+          <property key="width" type="double">5</property>
+          <property key="height" type="double">5</property>
+          <property key="state" type="string">floating</property>
+          <property key="showTitleBar" type="bool">false</property>
+        </gz-gui>
+      </plugin>
+      <plugin filename="VisualizationCapabilities" name="Visualization Capabilities">
+        <gz-gui>
+          <property key="resizable" type="bool">false</property>
+          <property key="width" type="double">5</property>
+          <property key="height" type="double">5</property>
+          <property key="state" type="string">floating</property>
+          <property key="showTitleBar" type="bool">false</property>
+        </gz-gui>
+      </plugin>
+      <plugin filename="WorldControl" name="World control">
+        <gz-gui>
+          <title>World control</title>
+          <property type="bool" key="showTitleBar">false</property>
+          <property type="bool" key="resizable">false</property>
+          <property type="double" key="height">72</property>
+          <property type="double" key="z">1</property>
+          <property type="string" key="state">floating</property>
+          <anchors target="3D View">
+            <line own="left" target="left" />
+            <line own="bottom" target="bottom" />
+          </anchors>
+        </gz-gui>
+        <play_pause>true</play_pause>
+        <step>true</step>
+        <start_paused>true</start_paused>
+        <use_event>true</use_event>
+      </plugin>
+      <plugin filename="WorldStats" name="World stats">
+        <gz-gui>
+          <title>World stats</title>
+          <property type="bool" key="showTitleBar">false</property>
+          <property type="bool" key="resizable">false</property>
+          <property type="double" key="height">110</property>
+          <property type="double" key="width">290</property>
+          <property type="double" key="z">1</property>
+          <property type="string" key="state">floating</property>
+          <anchors target="3D View">
+            <line own="right" target="right" />
+            <line own="bottom" target="bottom" />
+          </anchors>
+        </gz-gui>
+        <sim_time>true</sim_time>
+        <real_time>true</real_time>
+        <real_time_factor>true</real_time_factor>
+        <iterations>true</iterations>
+      </plugin>
+      <plugin filename="Shapes" name="Shapes">
+        <gz-gui>
+          <property key="resizable" type="bool">false</property>
+          <property key="x" type="double">0</property>
+          <property key="y" type="double">0</property>
+          <property key="width" type="double">300</property>
+          <property key="height" type="double">50</property>
+          <property key="state" type="string">floating</property>
+          <property key="showTitleBar" type="bool">false</property>
+          <property key="cardBackground" type="string">#666666</property>
+        </gz-gui>
+      </plugin>
+      <plugin filename="Lights" name="Lights">
+        <gz-gui>
+          <property key="resizable" type="bool">false</property>
+          <property key="x" type="double">300</property>
+          <property key="y" type="double">0</property>
+          <property key="width" type="double">150</property>
+          <property key="height" type="double">50</property>
+          <property key="state" type="string">floating</property>
+          <property key="showTitleBar" type="bool">false</property>
+          <property key="cardBackground" type="string">#666666</property>
+        </gz-gui>
+      </plugin>
+      <plugin filename="TransformControl" name="Transform control">
+        <gz-gui>
+          <property key="resizable" type="bool">false</property>
+          <property key="x" type="double">0</property>
+          <property key="y" type="double">50</property>
+          <property key="width" type="double">250</property>
+          <property key="height" type="double">50</property>
+          <property key="state" type="string">floating</property>
+          <property key="showTitleBar" type="bool">false</property>
+          <property key="cardBackground" type="string">#777777</property>
+        </gz-gui>
+      </plugin>
+      <plugin filename="Screenshot" name="Screenshot">
+        <gz-gui>
+          <property key="resizable" type="bool">false</property>
+          <property key="x" type="double">250</property>
+          <property key="y" type="double">50</property>
+          <property key="width" type="double">50</property>
+          <property key="height" type="double">50</property>
+          <property key="state" type="string">floating</property>
+          <property key="showTitleBar" type="bool">false</property>
+          <property key="cardBackground" type="string">#777777</property>
+        </gz-gui>
+      </plugin>
+      <plugin filename="CopyPaste" name="CopyPaste">
+        <gz-gui>
+          <property key="resizable" type="bool">false</property>
+          <property key="x" type="double">300</property>
+          <property key="y" type="double">50</property>
+          <property key="width" type="double">100</property>
+          <property key="height" type="double">50</property>
+          <property key="state" type="string">floating</property>
+          <property key="showTitleBar" type="bool">false</property>
+          <property key="cardBackground" type="string">#777777</property>
+        </gz-gui>
+      </plugin>
+      <plugin filename="ComponentInspector" name="Component inspector">
+        <gz-gui>
+          <property type="bool" key="showTitleBar">false</property>
+          <property type="string" key="state">docked</property>
+        </gz-gui>
+      </plugin>
+      <plugin filename="EntityTree" name="Entity tree">
+        <gz-gui>
+          <property type="bool" key="showTitleBar">false</property>
+          <property type="string" key="state">docked</property>
+        </gz-gui>
+      </plugin>
+    </gui>
+    <model name="terminal_asphalt">
+      <static>true</static>
+      <pose>26 0 0 0 0 0</pose>
+      <link name="structure">
+        <visual name="surface">
+          <geometry>
+            <mesh>
+              <uri>assets/goal_asphalt.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.92</roughness>
+                <albedo_map>assets/asphalt.png</albedo_map>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <collision name="foundation">
+          <pose>-9 7 -0.1 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>48 38 0.2</size>
+            </box>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+    <model name="quay_concrete">
+      <static>true</static>
+      <pose>26 0 0 0 0 0</pose>
+      <link name="structure">
+        <visual name="surface">
+          <geometry>
+            <mesh>
+              <uri>assets/goal_quay.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.92</roughness>
+                <albedo_map>assets/concrete.png</albedo_map>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="harbor_water">
+      <static>true</static>
+      <pose>26 0 0 0 0 0</pose>
+      <link name="structure">
+        <visual name="surface">
+          <geometry>
+            <mesh>
+              <uri>assets/harbor_water.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.28</roughness>
+                <albedo_map>assets/water.png</albedo_map>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="land_apron">
+      <static>true</static>
+      <pose>26 0 0 0 0 0</pose>
+      <link name="structure">
+        <visual name="surface">
+          <geometry>
+            <mesh>
+              <uri>assets/land_apron.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.92</roughness>
+                <albedo_map>assets/concrete.png</albedo_map>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <collision name="foundation">
+          <pose>-22.5 0 -0.13 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>75 120 0.2</size>
+            </box>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+    <model name="quay_wall_and_bollards">
+      <static>true</static>
+      <pose>26 0 0 0 0 0</pose>
+      <link name="structure">
+        <visual name="concrete">
+          <geometry>
+            <mesh>
+              <uri>assets/quay_wall_and_bollards_concrete.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.55 0.56 0.52 1</ambient>
+            <diffuse>0.55 0.56 0.52 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="dark">
+          <geometry>
+            <mesh>
+              <uri>assets/quay_wall_and_bollards_dark.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.075 0.09 0.1 1</ambient>
+            <diffuse>0.075 0.09 0.1 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="yellow">
+          <geometry>
+            <mesh>
+              <uri>assets/quay_wall_and_bollards_yellow.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.95 0.66 0.16 1</ambient>
+            <diffuse>0.95 0.66 0.16 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="steel">
+          <geometry>
+            <mesh>
+              <uri>assets/quay_wall_and_bollards_steel.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.31 0.39 0.41 1</ambient>
+            <diffuse>0.31 0.39 0.41 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <collision name="solid_0">
+          <pose>14.55 -9 0.14 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.24 0.24 0.28</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_1">
+          <pose>14.55 -6 0.14 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.24 0.24 0.28</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_2">
+          <pose>14.55 -3 0.14 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.24 0.24 0.28</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_3">
+          <pose>14.55 3 0.14 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.24 0.24 0.28</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_4">
+          <pose>14.55 6 0.14 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.24 0.24 0.28</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_5">
+          <pose>14.55 9 0.14 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.24 0.24 0.28</size>
+            </box>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+    <model name="container_01">
+      <static>true</static>
+      <pose>19.415 -4.655 0 0 0 0</pose>
+      <link name="structure">
+        <visual name="corrugated_shell">
+          <geometry>
+            <mesh>
+              <uri>assets/container_shell.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.65 0.18 0.12 1</ambient>
+            <diffuse>0.65 0.18 0.12 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="frame">
+          <geometry>
+            <mesh>
+              <uri>assets/container_rails.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.65 0.18 0.12 1</ambient>
+            <diffuse>0.65 0.18 0.12 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="door_hardware">
+          <geometry>
+            <mesh>
+              <uri>assets/container_hardware.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.31 0.39 0.41 1</ambient>
+            <diffuse>0.31 0.39 0.41 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <collision name="container_body">
+          <pose>0 0 0.6475 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>3.029 1.22 1.295</size>
+            </box>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+    <model name="container_02">
+      <static>true</static>
+      <pose>19.415 -3.345 0 0 0 0</pose>
+      <link name="structure">
+        <visual name="corrugated_shell">
+          <geometry>
+            <mesh>
+              <uri>assets/container_shell.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.77 0.48 0.13 1</ambient>
+            <diffuse>0.77 0.48 0.13 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="frame">
+          <geometry>
+            <mesh>
+              <uri>assets/container_rails.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.77 0.48 0.13 1</ambient>
+            <diffuse>0.77 0.48 0.13 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="door_hardware">
+          <geometry>
+            <mesh>
+              <uri>assets/container_hardware.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.31 0.39 0.41 1</ambient>
+            <diffuse>0.31 0.39 0.41 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <collision name="container_body">
+          <pose>0 0 0.6475 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>3.029 1.22 1.295</size>
+            </box>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+    <model name="container_03">
+      <static>true</static>
+      <pose>19.415 -3.345 1.305 0 0 0</pose>
+      <link name="structure">
+        <visual name="corrugated_shell">
+          <geometry>
+            <mesh>
+              <uri>assets/container_shell.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.1 0.24 0.35 1</ambient>
+            <diffuse>0.1 0.24 0.35 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="frame">
+          <geometry>
+            <mesh>
+              <uri>assets/container_rails.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.1 0.24 0.35 1</ambient>
+            <diffuse>0.1 0.24 0.35 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="door_hardware">
+          <geometry>
+            <mesh>
+              <uri>assets/container_hardware.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.31 0.39 0.41 1</ambient>
+            <diffuse>0.31 0.39 0.41 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <collision name="container_body">
+          <pose>0 0 0.6475 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>3.029 1.22 1.295</size>
+            </box>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+    <model name="container_04">
+      <static>true</static>
+      <pose>22.585 -4.655 0 0 0 0</pose>
+      <link name="structure">
+        <visual name="corrugated_shell">
+          <geometry>
+            <mesh>
+              <uri>assets/container_shell.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.74 0.75 0.66 1</ambient>
+            <diffuse>0.74 0.75 0.66 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="frame">
+          <geometry>
+            <mesh>
+              <uri>assets/container_rails.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.74 0.75 0.66 1</ambient>
+            <diffuse>0.74 0.75 0.66 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="door_hardware">
+          <geometry>
+            <mesh>
+              <uri>assets/container_hardware.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.31 0.39 0.41 1</ambient>
+            <diffuse>0.31 0.39 0.41 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <collision name="container_body">
+          <pose>0 0 0.6475 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>3.029 1.22 1.295</size>
+            </box>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+    <model name="container_05">
+      <static>true</static>
+      <pose>22.585 -4.655 1.305 0 0 0</pose>
+      <link name="structure">
+        <visual name="corrugated_shell">
+          <geometry>
+            <mesh>
+              <uri>assets/container_shell.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.07 0.39 0.42 1</ambient>
+            <diffuse>0.07 0.39 0.42 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="frame">
+          <geometry>
+            <mesh>
+              <uri>assets/container_rails.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.07 0.39 0.42 1</ambient>
+            <diffuse>0.07 0.39 0.42 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="door_hardware">
+          <geometry>
+            <mesh>
+              <uri>assets/container_hardware.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.31 0.39 0.41 1</ambient>
+            <diffuse>0.31 0.39 0.41 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <collision name="container_body">
+          <pose>0 0 0.6475 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>3.029 1.22 1.295</size>
+            </box>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+    <model name="container_06">
+      <static>true</static>
+      <pose>22.585 -3.345 0 0 0 0</pose>
+      <link name="structure">
+        <visual name="corrugated_shell">
+          <geometry>
+            <mesh>
+              <uri>assets/container_shell.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.65 0.18 0.12 1</ambient>
+            <diffuse>0.65 0.18 0.12 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="frame">
+          <geometry>
+            <mesh>
+              <uri>assets/container_rails.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.65 0.18 0.12 1</ambient>
+            <diffuse>0.65 0.18 0.12 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="door_hardware">
+          <geometry>
+            <mesh>
+              <uri>assets/container_hardware.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.31 0.39 0.41 1</ambient>
+            <diffuse>0.31 0.39 0.41 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <collision name="container_body">
+          <pose>0 0 0.6475 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>3.029 1.22 1.295</size>
+            </box>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+    <model name="container_07">
+      <static>true</static>
+      <pose>22.585 -3.345 1.305 0 0 0</pose>
+      <link name="structure">
+        <visual name="corrugated_shell">
+          <geometry>
+            <mesh>
+              <uri>assets/container_shell.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.77 0.48 0.13 1</ambient>
+            <diffuse>0.77 0.48 0.13 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="frame">
+          <geometry>
+            <mesh>
+              <uri>assets/container_rails.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.77 0.48 0.13 1</ambient>
+            <diffuse>0.77 0.48 0.13 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="door_hardware">
+          <geometry>
+            <mesh>
+              <uri>assets/container_hardware.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.31 0.39 0.41 1</ambient>
+            <diffuse>0.31 0.39 0.41 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <collision name="container_body">
+          <pose>0 0 0.6475 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>3.029 1.22 1.295</size>
+            </box>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+    <model name="container_08">
+      <static>true</static>
+      <pose>22.585 -3.345 2.61 0 0 0</pose>
+      <link name="structure">
+        <visual name="corrugated_shell">
+          <geometry>
+            <mesh>
+              <uri>assets/container_shell.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.1 0.24 0.35 1</ambient>
+            <diffuse>0.1 0.24 0.35 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="frame">
+          <geometry>
+            <mesh>
+              <uri>assets/container_rails.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.1 0.24 0.35 1</ambient>
+            <diffuse>0.1 0.24 0.35 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="door_hardware">
+          <geometry>
+            <mesh>
+              <uri>assets/container_hardware.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.31 0.39 0.41 1</ambient>
+            <diffuse>0.31 0.39 0.41 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <collision name="container_body">
+          <pose>0 0 0.6475 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>3.029 1.22 1.295</size>
+            </box>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+    <model name="container_09">
+      <static>true</static>
+      <pose>29.415 -4.655 0 0 0 0</pose>
+      <link name="structure">
+        <visual name="corrugated_shell">
+          <geometry>
+            <mesh>
+              <uri>assets/container_shell.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.65 0.18 0.12 1</ambient>
+            <diffuse>0.65 0.18 0.12 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="frame">
+          <geometry>
+            <mesh>
+              <uri>assets/container_rails.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.65 0.18 0.12 1</ambient>
+            <diffuse>0.65 0.18 0.12 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="door_hardware">
+          <geometry>
+            <mesh>
+              <uri>assets/container_hardware.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.31 0.39 0.41 1</ambient>
+            <diffuse>0.31 0.39 0.41 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <collision name="container_body">
+          <pose>0 0 0.6475 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>3.029 1.22 1.295</size>
+            </box>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+    <model name="container_10">
+      <static>true</static>
+      <pose>29.415 -3.345 0 0 0 0</pose>
+      <link name="structure">
+        <visual name="corrugated_shell">
+          <geometry>
+            <mesh>
+              <uri>assets/container_shell.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.77 0.48 0.13 1</ambient>
+            <diffuse>0.77 0.48 0.13 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="frame">
+          <geometry>
+            <mesh>
+              <uri>assets/container_rails.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.77 0.48 0.13 1</ambient>
+            <diffuse>0.77 0.48 0.13 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="door_hardware">
+          <geometry>
+            <mesh>
+              <uri>assets/container_hardware.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.31 0.39 0.41 1</ambient>
+            <diffuse>0.31 0.39 0.41 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <collision name="container_body">
+          <pose>0 0 0.6475 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>3.029 1.22 1.295</size>
+            </box>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+    <model name="container_11">
+      <static>true</static>
+      <pose>29.415 -3.345 1.305 0 0 0</pose>
+      <link name="structure">
+        <visual name="corrugated_shell">
+          <geometry>
+            <mesh>
+              <uri>assets/container_shell.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.1 0.24 0.35 1</ambient>
+            <diffuse>0.1 0.24 0.35 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="frame">
+          <geometry>
+            <mesh>
+              <uri>assets/container_rails.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.1 0.24 0.35 1</ambient>
+            <diffuse>0.1 0.24 0.35 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="door_hardware">
+          <geometry>
+            <mesh>
+              <uri>assets/container_hardware.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.31 0.39 0.41 1</ambient>
+            <diffuse>0.31 0.39 0.41 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <collision name="container_body">
+          <pose>0 0 0.6475 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>3.029 1.22 1.295</size>
+            </box>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+    <model name="container_12">
+      <static>true</static>
+      <pose>32.585 -4.655 0 0 0 0</pose>
+      <link name="structure">
+        <visual name="corrugated_shell">
+          <geometry>
+            <mesh>
+              <uri>assets/container_shell.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.74 0.75 0.66 1</ambient>
+            <diffuse>0.74 0.75 0.66 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="frame">
+          <geometry>
+            <mesh>
+              <uri>assets/container_rails.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.74 0.75 0.66 1</ambient>
+            <diffuse>0.74 0.75 0.66 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="door_hardware">
+          <geometry>
+            <mesh>
+              <uri>assets/container_hardware.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.31 0.39 0.41 1</ambient>
+            <diffuse>0.31 0.39 0.41 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <collision name="container_body">
+          <pose>0 0 0.6475 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>3.029 1.22 1.295</size>
+            </box>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+    <model name="container_13">
+      <static>true</static>
+      <pose>32.585 -4.655 1.305 0 0 0</pose>
+      <link name="structure">
+        <visual name="corrugated_shell">
+          <geometry>
+            <mesh>
+              <uri>assets/container_shell.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.07 0.39 0.42 1</ambient>
+            <diffuse>0.07 0.39 0.42 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="frame">
+          <geometry>
+            <mesh>
+              <uri>assets/container_rails.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.07 0.39 0.42 1</ambient>
+            <diffuse>0.07 0.39 0.42 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="door_hardware">
+          <geometry>
+            <mesh>
+              <uri>assets/container_hardware.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.31 0.39 0.41 1</ambient>
+            <diffuse>0.31 0.39 0.41 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <collision name="container_body">
+          <pose>0 0 0.6475 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>3.029 1.22 1.295</size>
+            </box>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+    <model name="container_14">
+      <static>true</static>
+      <pose>32.585 -3.345 0 0 0 0</pose>
+      <link name="structure">
+        <visual name="corrugated_shell">
+          <geometry>
+            <mesh>
+              <uri>assets/container_shell.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.65 0.18 0.12 1</ambient>
+            <diffuse>0.65 0.18 0.12 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="frame">
+          <geometry>
+            <mesh>
+              <uri>assets/container_rails.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.65 0.18 0.12 1</ambient>
+            <diffuse>0.65 0.18 0.12 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="door_hardware">
+          <geometry>
+            <mesh>
+              <uri>assets/container_hardware.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.31 0.39 0.41 1</ambient>
+            <diffuse>0.31 0.39 0.41 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <collision name="container_body">
+          <pose>0 0 0.6475 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>3.029 1.22 1.295</size>
+            </box>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+    <model name="container_15">
+      <static>true</static>
+      <pose>32.585 -3.345 1.305 0 0 0</pose>
+      <link name="structure">
+        <visual name="corrugated_shell">
+          <geometry>
+            <mesh>
+              <uri>assets/container_shell.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.77 0.48 0.13 1</ambient>
+            <diffuse>0.77 0.48 0.13 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="frame">
+          <geometry>
+            <mesh>
+              <uri>assets/container_rails.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.77 0.48 0.13 1</ambient>
+            <diffuse>0.77 0.48 0.13 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="door_hardware">
+          <geometry>
+            <mesh>
+              <uri>assets/container_hardware.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.31 0.39 0.41 1</ambient>
+            <diffuse>0.31 0.39 0.41 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <collision name="container_body">
+          <pose>0 0 0.6475 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>3.029 1.22 1.295</size>
+            </box>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+    <model name="container_16">
+      <static>true</static>
+      <pose>32.585 -3.345 2.61 0 0 0</pose>
+      <link name="structure">
+        <visual name="corrugated_shell">
+          <geometry>
+            <mesh>
+              <uri>assets/container_shell.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.1 0.24 0.35 1</ambient>
+            <diffuse>0.1 0.24 0.35 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="frame">
+          <geometry>
+            <mesh>
+              <uri>assets/container_rails.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.1 0.24 0.35 1</ambient>
+            <diffuse>0.1 0.24 0.35 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="door_hardware">
+          <geometry>
+            <mesh>
+              <uri>assets/container_hardware.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.31 0.39 0.41 1</ambient>
+            <diffuse>0.31 0.39 0.41 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <collision name="container_body">
+          <pose>0 0 0.6475 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>3.029 1.22 1.295</size>
+            </box>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+    <model name="container_17">
+      <static>true</static>
+      <pose>19.415 3.345 0 0 0 0</pose>
+      <link name="structure">
+        <visual name="corrugated_shell">
+          <geometry>
+            <mesh>
+              <uri>assets/container_shell.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.65 0.18 0.12 1</ambient>
+            <diffuse>0.65 0.18 0.12 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="frame">
+          <geometry>
+            <mesh>
+              <uri>assets/container_rails.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.65 0.18 0.12 1</ambient>
+            <diffuse>0.65 0.18 0.12 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="door_hardware">
+          <geometry>
+            <mesh>
+              <uri>assets/container_hardware.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.31 0.39 0.41 1</ambient>
+            <diffuse>0.31 0.39 0.41 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <collision name="container_body">
+          <pose>0 0 0.6475 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>3.029 1.22 1.295</size>
+            </box>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+    <model name="container_18">
+      <static>true</static>
+      <pose>19.415 4.655 0 0 0 0</pose>
+      <link name="structure">
+        <visual name="corrugated_shell">
+          <geometry>
+            <mesh>
+              <uri>assets/container_shell.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.77 0.48 0.13 1</ambient>
+            <diffuse>0.77 0.48 0.13 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="frame">
+          <geometry>
+            <mesh>
+              <uri>assets/container_rails.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.77 0.48 0.13 1</ambient>
+            <diffuse>0.77 0.48 0.13 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="door_hardware">
+          <geometry>
+            <mesh>
+              <uri>assets/container_hardware.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.31 0.39 0.41 1</ambient>
+            <diffuse>0.31 0.39 0.41 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <collision name="container_body">
+          <pose>0 0 0.6475 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>3.029 1.22 1.295</size>
+            </box>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+    <model name="container_19">
+      <static>true</static>
+      <pose>19.415 4.655 1.305 0 0 0</pose>
+      <link name="structure">
+        <visual name="corrugated_shell">
+          <geometry>
+            <mesh>
+              <uri>assets/container_shell.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.1 0.24 0.35 1</ambient>
+            <diffuse>0.1 0.24 0.35 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="frame">
+          <geometry>
+            <mesh>
+              <uri>assets/container_rails.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.1 0.24 0.35 1</ambient>
+            <diffuse>0.1 0.24 0.35 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="door_hardware">
+          <geometry>
+            <mesh>
+              <uri>assets/container_hardware.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.31 0.39 0.41 1</ambient>
+            <diffuse>0.31 0.39 0.41 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <collision name="container_body">
+          <pose>0 0 0.6475 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>3.029 1.22 1.295</size>
+            </box>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+    <model name="container_20">
+      <static>true</static>
+      <pose>22.585 3.345 0 0 0 0</pose>
+      <link name="structure">
+        <visual name="corrugated_shell">
+          <geometry>
+            <mesh>
+              <uri>assets/container_shell.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.74 0.75 0.66 1</ambient>
+            <diffuse>0.74 0.75 0.66 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="frame">
+          <geometry>
+            <mesh>
+              <uri>assets/container_rails.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.74 0.75 0.66 1</ambient>
+            <diffuse>0.74 0.75 0.66 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="door_hardware">
+          <geometry>
+            <mesh>
+              <uri>assets/container_hardware.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.31 0.39 0.41 1</ambient>
+            <diffuse>0.31 0.39 0.41 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <collision name="container_body">
+          <pose>0 0 0.6475 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>3.029 1.22 1.295</size>
+            </box>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+    <model name="container_21">
+      <static>true</static>
+      <pose>22.585 3.345 1.305 0 0 0</pose>
+      <link name="structure">
+        <visual name="corrugated_shell">
+          <geometry>
+            <mesh>
+              <uri>assets/container_shell.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.07 0.39 0.42 1</ambient>
+            <diffuse>0.07 0.39 0.42 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="frame">
+          <geometry>
+            <mesh>
+              <uri>assets/container_rails.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.07 0.39 0.42 1</ambient>
+            <diffuse>0.07 0.39 0.42 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="door_hardware">
+          <geometry>
+            <mesh>
+              <uri>assets/container_hardware.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.31 0.39 0.41 1</ambient>
+            <diffuse>0.31 0.39 0.41 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <collision name="container_body">
+          <pose>0 0 0.6475 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>3.029 1.22 1.295</size>
+            </box>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+    <model name="container_22">
+      <static>true</static>
+      <pose>22.585 4.655 0 0 0 0</pose>
+      <link name="structure">
+        <visual name="corrugated_shell">
+          <geometry>
+            <mesh>
+              <uri>assets/container_shell.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.65 0.18 0.12 1</ambient>
+            <diffuse>0.65 0.18 0.12 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="frame">
+          <geometry>
+            <mesh>
+              <uri>assets/container_rails.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.65 0.18 0.12 1</ambient>
+            <diffuse>0.65 0.18 0.12 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="door_hardware">
+          <geometry>
+            <mesh>
+              <uri>assets/container_hardware.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.31 0.39 0.41 1</ambient>
+            <diffuse>0.31 0.39 0.41 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <collision name="container_body">
+          <pose>0 0 0.6475 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>3.029 1.22 1.295</size>
+            </box>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+    <model name="container_23">
+      <static>true</static>
+      <pose>22.585 4.655 1.305 0 0 0</pose>
+      <link name="structure">
+        <visual name="corrugated_shell">
+          <geometry>
+            <mesh>
+              <uri>assets/container_shell.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.77 0.48 0.13 1</ambient>
+            <diffuse>0.77 0.48 0.13 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="frame">
+          <geometry>
+            <mesh>
+              <uri>assets/container_rails.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.77 0.48 0.13 1</ambient>
+            <diffuse>0.77 0.48 0.13 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="door_hardware">
+          <geometry>
+            <mesh>
+              <uri>assets/container_hardware.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.31 0.39 0.41 1</ambient>
+            <diffuse>0.31 0.39 0.41 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <collision name="container_body">
+          <pose>0 0 0.6475 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>3.029 1.22 1.295</size>
+            </box>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+    <model name="container_24">
+      <static>true</static>
+      <pose>22.585 4.655 2.61 0 0 0</pose>
+      <link name="structure">
+        <visual name="corrugated_shell">
+          <geometry>
+            <mesh>
+              <uri>assets/container_shell.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.1 0.24 0.35 1</ambient>
+            <diffuse>0.1 0.24 0.35 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="frame">
+          <geometry>
+            <mesh>
+              <uri>assets/container_rails.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.1 0.24 0.35 1</ambient>
+            <diffuse>0.1 0.24 0.35 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="door_hardware">
+          <geometry>
+            <mesh>
+              <uri>assets/container_hardware.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.31 0.39 0.41 1</ambient>
+            <diffuse>0.31 0.39 0.41 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <collision name="container_body">
+          <pose>0 0 0.6475 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>3.029 1.22 1.295</size>
+            </box>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+    <model name="container_25">
+      <static>true</static>
+      <pose>29.415 3.345 0 0 0 0</pose>
+      <link name="structure">
+        <visual name="corrugated_shell">
+          <geometry>
+            <mesh>
+              <uri>assets/container_shell.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.65 0.18 0.12 1</ambient>
+            <diffuse>0.65 0.18 0.12 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="frame">
+          <geometry>
+            <mesh>
+              <uri>assets/container_rails.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.65 0.18 0.12 1</ambient>
+            <diffuse>0.65 0.18 0.12 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="door_hardware">
+          <geometry>
+            <mesh>
+              <uri>assets/container_hardware.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.31 0.39 0.41 1</ambient>
+            <diffuse>0.31 0.39 0.41 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <collision name="container_body">
+          <pose>0 0 0.6475 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>3.029 1.22 1.295</size>
+            </box>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+    <model name="container_26">
+      <static>true</static>
+      <pose>29.415 4.655 0 0 0 0</pose>
+      <link name="structure">
+        <visual name="corrugated_shell">
+          <geometry>
+            <mesh>
+              <uri>assets/container_shell.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.77 0.48 0.13 1</ambient>
+            <diffuse>0.77 0.48 0.13 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="frame">
+          <geometry>
+            <mesh>
+              <uri>assets/container_rails.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.77 0.48 0.13 1</ambient>
+            <diffuse>0.77 0.48 0.13 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="door_hardware">
+          <geometry>
+            <mesh>
+              <uri>assets/container_hardware.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.31 0.39 0.41 1</ambient>
+            <diffuse>0.31 0.39 0.41 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <collision name="container_body">
+          <pose>0 0 0.6475 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>3.029 1.22 1.295</size>
+            </box>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+    <model name="container_27">
+      <static>true</static>
+      <pose>29.415 4.655 1.305 0 0 0</pose>
+      <link name="structure">
+        <visual name="corrugated_shell">
+          <geometry>
+            <mesh>
+              <uri>assets/container_shell.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.1 0.24 0.35 1</ambient>
+            <diffuse>0.1 0.24 0.35 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="frame">
+          <geometry>
+            <mesh>
+              <uri>assets/container_rails.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.1 0.24 0.35 1</ambient>
+            <diffuse>0.1 0.24 0.35 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="door_hardware">
+          <geometry>
+            <mesh>
+              <uri>assets/container_hardware.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.31 0.39 0.41 1</ambient>
+            <diffuse>0.31 0.39 0.41 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <collision name="container_body">
+          <pose>0 0 0.6475 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>3.029 1.22 1.295</size>
+            </box>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+    <model name="container_28">
+      <static>true</static>
+      <pose>32.585 3.345 0 0 0 0</pose>
+      <link name="structure">
+        <visual name="corrugated_shell">
+          <geometry>
+            <mesh>
+              <uri>assets/container_shell.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.74 0.75 0.66 1</ambient>
+            <diffuse>0.74 0.75 0.66 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="frame">
+          <geometry>
+            <mesh>
+              <uri>assets/container_rails.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.74 0.75 0.66 1</ambient>
+            <diffuse>0.74 0.75 0.66 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="door_hardware">
+          <geometry>
+            <mesh>
+              <uri>assets/container_hardware.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.31 0.39 0.41 1</ambient>
+            <diffuse>0.31 0.39 0.41 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <collision name="container_body">
+          <pose>0 0 0.6475 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>3.029 1.22 1.295</size>
+            </box>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+    <model name="container_29">
+      <static>true</static>
+      <pose>32.585 3.345 1.305 0 0 0</pose>
+      <link name="structure">
+        <visual name="corrugated_shell">
+          <geometry>
+            <mesh>
+              <uri>assets/container_shell.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.07 0.39 0.42 1</ambient>
+            <diffuse>0.07 0.39 0.42 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="frame">
+          <geometry>
+            <mesh>
+              <uri>assets/container_rails.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.07 0.39 0.42 1</ambient>
+            <diffuse>0.07 0.39 0.42 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="door_hardware">
+          <geometry>
+            <mesh>
+              <uri>assets/container_hardware.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.31 0.39 0.41 1</ambient>
+            <diffuse>0.31 0.39 0.41 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <collision name="container_body">
+          <pose>0 0 0.6475 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>3.029 1.22 1.295</size>
+            </box>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+    <model name="container_30">
+      <static>true</static>
+      <pose>32.585 4.655 0 0 0 0</pose>
+      <link name="structure">
+        <visual name="corrugated_shell">
+          <geometry>
+            <mesh>
+              <uri>assets/container_shell.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.65 0.18 0.12 1</ambient>
+            <diffuse>0.65 0.18 0.12 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="frame">
+          <geometry>
+            <mesh>
+              <uri>assets/container_rails.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.65 0.18 0.12 1</ambient>
+            <diffuse>0.65 0.18 0.12 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="door_hardware">
+          <geometry>
+            <mesh>
+              <uri>assets/container_hardware.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.31 0.39 0.41 1</ambient>
+            <diffuse>0.31 0.39 0.41 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <collision name="container_body">
+          <pose>0 0 0.6475 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>3.029 1.22 1.295</size>
+            </box>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+    <model name="container_31">
+      <static>true</static>
+      <pose>32.585 4.655 1.305 0 0 0</pose>
+      <link name="structure">
+        <visual name="corrugated_shell">
+          <geometry>
+            <mesh>
+              <uri>assets/container_shell.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.77 0.48 0.13 1</ambient>
+            <diffuse>0.77 0.48 0.13 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="frame">
+          <geometry>
+            <mesh>
+              <uri>assets/container_rails.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.77 0.48 0.13 1</ambient>
+            <diffuse>0.77 0.48 0.13 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="door_hardware">
+          <geometry>
+            <mesh>
+              <uri>assets/container_hardware.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.31 0.39 0.41 1</ambient>
+            <diffuse>0.31 0.39 0.41 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <collision name="container_body">
+          <pose>0 0 0.6475 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>3.029 1.22 1.295</size>
+            </box>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+    <model name="container_32">
+      <static>true</static>
+      <pose>32.585 4.655 2.61 0 0 0</pose>
+      <link name="structure">
+        <visual name="corrugated_shell">
+          <geometry>
+            <mesh>
+              <uri>assets/container_shell.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.1 0.24 0.35 1</ambient>
+            <diffuse>0.1 0.24 0.35 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="frame">
+          <geometry>
+            <mesh>
+              <uri>assets/container_rails.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.1 0.24 0.35 1</ambient>
+            <diffuse>0.1 0.24 0.35 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="door_hardware">
+          <geometry>
+            <mesh>
+              <uri>assets/container_hardware.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.31 0.39 0.41 1</ambient>
+            <diffuse>0.31 0.39 0.41 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <collision name="container_body">
+          <pose>0 0 0.6475 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>3.029 1.22 1.295</size>
+            </box>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+    <model name="roads_and_safety_furniture">
+      <static>true</static>
+      <pose>26 0 0 0 0 0</pose>
+      <link name="structure">
+        <visual name="yellow">
+          <geometry>
+            <mesh>
+              <uri>assets/roads_and_safety_furniture_yellow.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.95 0.66 0.16 1</ambient>
+            <diffuse>0.95 0.66 0.16 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="white">
+          <geometry>
+            <mesh>
+              <uri>assets/roads_and_safety_furniture_white.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.86 0.87 0.8 1</ambient>
+            <diffuse>0.86 0.87 0.8 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="quay_crane_01">
+      <static>true</static>
+      <pose>26 0 0 0 0 0</pose>
+      <link name="structure">
+        <visual name="yellow">
+          <geometry>
+            <mesh>
+              <uri>assets/quay_crane_01_yellow.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.95 0.66 0.16 1</ambient>
+            <diffuse>0.95 0.66 0.16 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="dark">
+          <geometry>
+            <mesh>
+              <uri>assets/quay_crane_01_dark.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.075 0.09 0.1 1</ambient>
+            <diffuse>0.075 0.09 0.1 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="steel">
+          <geometry>
+            <mesh>
+              <uri>assets/quay_crane_01_steel.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.31 0.39 0.41 1</ambient>
+            <diffuse>0.31 0.39 0.41 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="glass">
+          <geometry>
+            <mesh>
+              <uri>assets/quay_crane_01_glass.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.12 0.29 0.35 1</ambient>
+            <diffuse>0.12 0.29 0.35 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="white">
+          <geometry>
+            <mesh>
+              <uri>assets/quay_crane_01_white.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.86 0.87 0.8 1</ambient>
+            <diffuse>0.86 0.87 0.8 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <collision name="solid_0">
+          <pose>12.95 -6.05 0.225 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.45 0.75 0.45</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_1">
+          <pose>13.0014 -6.05 0.65 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.3 0.3 0.675</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_2">
+          <pose>13.0968 -6.05 1.3 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.3 0.3 0.675</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_3">
+          <pose>13.1922 -6.05 1.95 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.3 0.3 0.675</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_4">
+          <pose>13.2876 -6.05 2.6 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.3 0.3 0.675</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_5">
+          <pose>13.383 -6.05 3.25 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.3 0.3 0.675</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_6">
+          <pose>13.4784 -6.05 3.9 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.3 0.3 0.675</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_7">
+          <pose>13.5739 -6.05 4.55 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.3 0.3 0.675</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_8">
+          <pose>13.6693 -6.05 5.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.3 0.3 0.675</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_9">
+          <pose>12.95 -3.95 0.225 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.45 0.75 0.45</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_10">
+          <pose>13.0014 -3.95 0.65 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.3 0.3 0.675</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_11">
+          <pose>13.0968 -3.95 1.3 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.3 0.3 0.675</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_12">
+          <pose>13.1922 -3.95 1.95 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.3 0.3 0.675</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_13">
+          <pose>13.2876 -3.95 2.6 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.3 0.3 0.675</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_14">
+          <pose>13.383 -3.95 3.25 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.3 0.3 0.675</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_15">
+          <pose>13.4784 -3.95 3.9 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.3 0.3 0.675</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_16">
+          <pose>13.5739 -3.95 4.55 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.3 0.3 0.675</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_17">
+          <pose>13.6693 -3.95 5.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.3 0.3 0.675</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_18">
+          <pose>14.6 -6.05 0.225 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.45 0.75 0.45</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_19">
+          <pose>14.5454 -6.05 0.65 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.3 0.3 0.675</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_20">
+          <pose>14.444 -6.05 1.3 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.3 0.3 0.675</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_21">
+          <pose>14.3427 -6.05 1.95 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.3 0.3 0.675</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_22">
+          <pose>14.2413 -6.05 2.6 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.3 0.3 0.675</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_23">
+          <pose>14.1399 -6.05 3.25 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.3 0.3 0.675</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_24">
+          <pose>14.0385 -6.05 3.9 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.3 0.3 0.675</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_25">
+          <pose>13.9372 -6.05 4.55 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.3 0.3 0.675</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_26">
+          <pose>13.8358 -6.05 5.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.3 0.3 0.675</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_27">
+          <pose>14.6 -3.95 0.225 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.45 0.75 0.45</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_28">
+          <pose>14.5454 -3.95 0.65 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.3 0.3 0.675</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_29">
+          <pose>14.444 -3.95 1.3 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.3 0.3 0.675</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_30">
+          <pose>14.3427 -3.95 1.95 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.3 0.3 0.675</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_31">
+          <pose>14.2413 -3.95 2.6 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.3 0.3 0.675</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_32">
+          <pose>14.1399 -3.95 3.25 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.3 0.3 0.675</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_33">
+          <pose>14.0385 -3.95 3.9 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.3 0.3 0.675</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_34">
+          <pose>13.9372 -3.95 4.55 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.3 0.3 0.675</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_35">
+          <pose>13.8358 -3.95 5.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.3 0.3 0.675</size>
+            </box>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+    <model name="quay_crane_02">
+      <static>true</static>
+      <pose>26 0 0 0 0 0</pose>
+      <link name="structure">
+        <visual name="yellow">
+          <geometry>
+            <mesh>
+              <uri>assets/quay_crane_02_yellow.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.95 0.66 0.16 1</ambient>
+            <diffuse>0.95 0.66 0.16 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="dark">
+          <geometry>
+            <mesh>
+              <uri>assets/quay_crane_02_dark.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.075 0.09 0.1 1</ambient>
+            <diffuse>0.075 0.09 0.1 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="steel">
+          <geometry>
+            <mesh>
+              <uri>assets/quay_crane_02_steel.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.31 0.39 0.41 1</ambient>
+            <diffuse>0.31 0.39 0.41 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="glass">
+          <geometry>
+            <mesh>
+              <uri>assets/quay_crane_02_glass.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.12 0.29 0.35 1</ambient>
+            <diffuse>0.12 0.29 0.35 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="white">
+          <geometry>
+            <mesh>
+              <uri>assets/quay_crane_02_white.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.86 0.87 0.8 1</ambient>
+            <diffuse>0.86 0.87 0.8 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <collision name="solid_0">
+          <pose>12.95 3.95 0.225 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.45 0.75 0.45</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_1">
+          <pose>13.0014 3.95 0.65 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.3 0.3 0.675</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_2">
+          <pose>13.0968 3.95 1.3 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.3 0.3 0.675</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_3">
+          <pose>13.1922 3.95 1.95 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.3 0.3 0.675</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_4">
+          <pose>13.2876 3.95 2.6 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.3 0.3 0.675</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_5">
+          <pose>13.383 3.95 3.25 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.3 0.3 0.675</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_6">
+          <pose>13.4784 3.95 3.9 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.3 0.3 0.675</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_7">
+          <pose>13.5739 3.95 4.55 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.3 0.3 0.675</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_8">
+          <pose>13.6693 3.95 5.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.3 0.3 0.675</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_9">
+          <pose>12.95 6.05 0.225 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.45 0.75 0.45</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_10">
+          <pose>13.0014 6.05 0.65 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.3 0.3 0.675</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_11">
+          <pose>13.0968 6.05 1.3 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.3 0.3 0.675</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_12">
+          <pose>13.1922 6.05 1.95 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.3 0.3 0.675</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_13">
+          <pose>13.2876 6.05 2.6 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.3 0.3 0.675</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_14">
+          <pose>13.383 6.05 3.25 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.3 0.3 0.675</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_15">
+          <pose>13.4784 6.05 3.9 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.3 0.3 0.675</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_16">
+          <pose>13.5739 6.05 4.55 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.3 0.3 0.675</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_17">
+          <pose>13.6693 6.05 5.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.3 0.3 0.675</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_18">
+          <pose>14.6 3.95 0.225 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.45 0.75 0.45</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_19">
+          <pose>14.5454 3.95 0.65 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.3 0.3 0.675</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_20">
+          <pose>14.444 3.95 1.3 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.3 0.3 0.675</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_21">
+          <pose>14.3427 3.95 1.95 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.3 0.3 0.675</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_22">
+          <pose>14.2413 3.95 2.6 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.3 0.3 0.675</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_23">
+          <pose>14.1399 3.95 3.25 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.3 0.3 0.675</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_24">
+          <pose>14.0385 3.95 3.9 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.3 0.3 0.675</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_25">
+          <pose>13.9372 3.95 4.55 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.3 0.3 0.675</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_26">
+          <pose>13.8358 3.95 5.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.3 0.3 0.675</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_27">
+          <pose>14.6 6.05 0.225 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.45 0.75 0.45</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_28">
+          <pose>14.5454 6.05 0.65 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.3 0.3 0.675</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_29">
+          <pose>14.444 6.05 1.3 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.3 0.3 0.675</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_30">
+          <pose>14.3427 6.05 1.95 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.3 0.3 0.675</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_31">
+          <pose>14.2413 6.05 2.6 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.3 0.3 0.675</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_32">
+          <pose>14.1399 6.05 3.25 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.3 0.3 0.675</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_33">
+          <pose>14.0385 6.05 3.9 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.3 0.3 0.675</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_34">
+          <pose>13.9372 6.05 4.55 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.3 0.3 0.675</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_35">
+          <pose>13.8358 6.05 5.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.3 0.3 0.675</size>
+            </box>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+    <model name="moored_cargo_ship">
+      <static>true</static>
+      <pose>26 0 0 0 0 0</pose>
+      <link name="structure">
+        <visual name="navy">
+          <geometry>
+            <mesh>
+              <uri>assets/moored_cargo_ship_navy.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.045 0.105 0.16 1</ambient>
+            <diffuse>0.045 0.105 0.16 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="red">
+          <geometry>
+            <mesh>
+              <uri>assets/moored_cargo_ship_red.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.65 0.18 0.12 1</ambient>
+            <diffuse>0.65 0.18 0.12 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="steel">
+          <geometry>
+            <mesh>
+              <uri>assets/moored_cargo_ship_steel.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.31 0.39 0.41 1</ambient>
+            <diffuse>0.31 0.39 0.41 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="white">
+          <geometry>
+            <mesh>
+              <uri>assets/moored_cargo_ship_white.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.86 0.87 0.8 1</ambient>
+            <diffuse>0.86 0.87 0.8 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="glass">
+          <geometry>
+            <mesh>
+              <uri>assets/moored_cargo_ship_glass.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.12 0.29 0.35 1</ambient>
+            <diffuse>0.12 0.29 0.35 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="ochre">
+          <geometry>
+            <mesh>
+              <uri>assets/moored_cargo_ship_ochre.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.77 0.48 0.13 1</ambient>
+            <diffuse>0.77 0.48 0.13 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="teal">
+          <geometry>
+            <mesh>
+              <uri>assets/moored_cargo_ship_teal.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.07 0.39 0.42 1</ambient>
+            <diffuse>0.07 0.39 0.42 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="blue">
+          <geometry>
+            <mesh>
+              <uri>assets/moored_cargo_ship_blue.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.1 0.24 0.35 1</ambient>
+            <diffuse>0.1 0.24 0.35 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="dark">
+          <geometry>
+            <mesh>
+              <uri>assets/moored_cargo_ship_dark.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.075 0.09 0.1 1</ambient>
+            <diffuse>0.075 0.09 0.1 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <collision name="solid_0">
+          <pose>19.5 0 0.1 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>4 18 1.5</size>
+            </box>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+    <model name="warehouse_gate_and_service">
+      <static>true</static>
+      <pose>26 0 0 0 0 0</pose>
+      <link name="structure">
+        <visual name="cream">
+          <geometry>
+            <mesh>
+              <uri>assets/warehouse_gate_and_service_cream.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.74 0.75 0.66 1</ambient>
+            <diffuse>0.74 0.75 0.66 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="steel">
+          <geometry>
+            <mesh>
+              <uri>assets/warehouse_gate_and_service_steel.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.31 0.39 0.41 1</ambient>
+            <diffuse>0.31 0.39 0.41 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="dark">
+          <geometry>
+            <mesh>
+              <uri>assets/warehouse_gate_and_service_dark.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.075 0.09 0.1 1</ambient>
+            <diffuse>0.075 0.09 0.1 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="white">
+          <geometry>
+            <mesh>
+              <uri>assets/warehouse_gate_and_service_white.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.86 0.87 0.8 1</ambient>
+            <diffuse>0.86 0.87 0.8 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="glass">
+          <geometry>
+            <mesh>
+              <uri>assets/warehouse_gate_and_service_glass.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.12 0.29 0.35 1</ambient>
+            <diffuse>0.12 0.29 0.35 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="teal">
+          <geometry>
+            <mesh>
+              <uri>assets/warehouse_gate_and_service_teal.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.07 0.39 0.42 1</ambient>
+            <diffuse>0.07 0.39 0.42 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <collision name="solid_0">
+          <pose>0 -10.5 1.3 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>18 1.5 2.6</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_1">
+          <pose>-13.5 -3.5 0.75 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1.5 2 1.5</size>
+            </box>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+    <model name="perimeter_and_equipment">
+      <static>true</static>
+      <pose>26 0 0 0 0 0</pose>
+      <link name="structure">
+        <visual name="white">
+          <geometry>
+            <mesh>
+              <uri>assets/perimeter_and_equipment_white.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.86 0.87 0.8 1</ambient>
+            <diffuse>0.86 0.87 0.8 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="yellow">
+          <geometry>
+            <mesh>
+              <uri>assets/perimeter_and_equipment_yellow.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.95 0.66 0.16 1</ambient>
+            <diffuse>0.95 0.66 0.16 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <collision name="solid_0">
+          <pose>-14.5 -1.6 0.3 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.225 0.225 0.6</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_1">
+          <pose>-14.5 1.6 0.3 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.225 0.225 0.6</size>
+            </box>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+    <model name="terminal_signage">
+      <static>true</static>
+      <pose>26 0 0 0 0 0</pose>
+      <link name="structure">
+        <visual name="labels">
+          <geometry>
+            <mesh>
+              <uri>assets/terminal_signage.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+            <specular>.12 .12 .12 1</specular>
+            <pbr>
+              <metal>
+                <metalness>0.0</metalness>
+                <roughness>0.8</roughness>
+                <albedo_map>assets/signage.png</albedo_map>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="yard_boundary">
+      <static>true</static>
+      <link name="paint">
+        <visual name="perimeter">
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <mesh>
+              <uri>assets/goal_boundary.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>.86 .87 .80 1</ambient>
+            <diffuse>.86 .87 .80 1</diffuse>
+            <pbr>
+              <metal>
+                <metalness>0</metalness>
+                <roughness>.9</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+      </link>
+    </model>
+  </world>
+</sdf>
