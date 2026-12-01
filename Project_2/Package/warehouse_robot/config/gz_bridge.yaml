@@ -1,0 +1,93 @@
+# Gazebo -> ROS topics. Images use sensor-data QoS and only flow while someone listens.
+- ros_topic_name: /clock
+  gz_topic_name: /clock
+  ros_type_name: rosgraph_msgs/msg/Clock
+  gz_type_name: gz.msgs.Clock
+  direction: GZ_TO_ROS
+
+# Wrist camera (colour): package colour and close-range position.
+- ros_topic_name: /wrist_camera/image_raw
+  gz_topic_name: /wrist_camera/image_raw
+  ros_type_name: sensor_msgs/msg/Image
+  gz_type_name: gz.msgs.Image
+  direction: GZ_TO_ROS
+  lazy: true
+  qos_profile: SENSOR_DATA
+- ros_topic_name: /wrist_camera/camera_info
+  gz_topic_name: /wrist_camera/camera_info
+  ros_type_name: sensor_msgs/msg/CameraInfo
+  gz_type_name: gz.msgs.CameraInfo
+  direction: GZ_TO_ROS
+  qos_profile: SENSOR_DATA
+
+# Ultrasonic sensor, as a narrow fan of ranges (ultrasonic_range makes it a Range).
+- ros_topic_name: /ultrasonic/scan
+  gz_topic_name: /ultrasonic/scan
+  ros_type_name: sensor_msgs/msg/LaserScan
+  gz_type_name: gz.msgs.LaserScan
+  direction: GZ_TO_ROS
+  qos_profile: SENSOR_DATA
+
+# IMU (gyro heading for odometry).
+- ros_topic_name: /imu
+  gz_topic_name: /imu
+  ros_type_name: sensor_msgs/msg/Imu
+  gz_type_name: gz.msgs.IMU
+  direction: GZ_TO_ROS
+  qos_profile: SENSOR_DATA
+
+# Ground-truth chassis pose, for plots and checking wheel odometry.
+- ros_topic_name: /ground_truth/odometry
+  gz_topic_name: /ground_truth/odometry
+  ros_type_name: nav_msgs/msg/Odometry
+  gz_type_name: gz.msgs.Odometry
+  direction: GZ_TO_ROS
+
+# Package holding (DetachableJoint), one set per package.
+- ros_topic_name: /package_red/attach
+  gz_topic_name: /package_red/attach
+  ros_type_name: std_msgs/msg/Empty
+  gz_type_name: gz.msgs.Empty
+  direction: ROS_TO_GZ
+- ros_topic_name: /package_red/detach
+  gz_topic_name: /package_red/detach
+  ros_type_name: std_msgs/msg/Empty
+  gz_type_name: gz.msgs.Empty
+  direction: ROS_TO_GZ
+- ros_topic_name: /package_red/state
+  gz_topic_name: /package_red/state
+  ros_type_name: std_msgs/msg/String
+  gz_type_name: gz.msgs.StringMsg
+  direction: GZ_TO_ROS
+
+- ros_topic_name: /package_green/attach
+  gz_topic_name: /package_green/attach
+  ros_type_name: std_msgs/msg/Empty
+  gz_type_name: gz.msgs.Empty
+  direction: ROS_TO_GZ
+- ros_topic_name: /package_green/detach
+  gz_topic_name: /package_green/detach
+  ros_type_name: std_msgs/msg/Empty
+  gz_type_name: gz.msgs.Empty
+  direction: ROS_TO_GZ
+- ros_topic_name: /package_green/state
+  gz_topic_name: /package_green/state
+  ros_type_name: std_msgs/msg/String
+  gz_type_name: gz.msgs.StringMsg
+  direction: GZ_TO_ROS
+
+- ros_topic_name: /package_blue/attach
+  gz_topic_name: /package_blue/attach
+  ros_type_name: std_msgs/msg/Empty
+  gz_type_name: gz.msgs.Empty
+  direction: ROS_TO_GZ
+- ros_topic_name: /package_blue/detach
+  gz_topic_name: /package_blue/detach
+  ros_type_name: std_msgs/msg/Empty
+  gz_type_name: gz.msgs.Empty
+  direction: ROS_TO_GZ
+- ros_topic_name: /package_blue/state
+  gz_topic_name: /package_blue/state
+  ros_type_name: std_msgs/msg/String
+  gz_type_name: gz.msgs.StringMsg
+  direction: GZ_TO_ROS

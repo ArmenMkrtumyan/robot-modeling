@@ -1,0 +1,713 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- This URDF was automatically created by SolidWorks to URDF Exporter! Originally created by Stephen Brawner (brawner@gmail.com) 
+     Commit Version: 1.6.0-4-g7f85cfe  Build Version: 1.6.7995.38578
+     For more information, please see http://wiki.ros.org/sw_urdf_exporter -->
+<robot
+  name="FinalAssembly">
+  <link
+    name="base_link">
+    <inertial>
+      <origin
+        xyz="1.362 0.674 0.92543"
+        rpy="0 0 0" />
+      <mass
+        value="0.45038" />
+      <inertia
+        ixx="0.00044023"
+        ixy="-8.1923E-09"
+        ixz="5.5071E-06"
+        iyy="0.0014217"
+        iyz="-2.815E-09"
+        izz="0.001772" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://FinalAssembly/meshes/base_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.26667 0.26667 0.26667 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://FinalAssembly/meshes/base_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link
+    name="wheel_FL">
+    <inertial>
+      <origin
+        xyz="-0.00099375 -0.025175 -0.0010141"
+        rpy="0 0 0" />
+      <mass
+        value="0.092486" />
+      <inertia
+        ixx="1.2708E-05"
+        ixy="1.2271E-07"
+        ixz="8.6573E-08"
+        iyy="1.4484E-05"
+        iyz="-1.2243E-07"
+        izz="1.2708E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://FinalAssembly/meshes/wheel_FL.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://FinalAssembly/meshes/wheel_FL.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="wheel_FL_joint"
+    type="continuous">
+    <origin
+      xyz="1.4172 -0.91645 0.72369"
+      rpy="-1.5708 0 -2.4666" />
+    <parent
+      link="base_link" />
+    <child
+      link="wheel_FL" />
+    <axis
+      xyz="0 1 0" />
+  </joint>
+  <link
+    name="wheel_FR">
+    <inertial>
+      <origin
+        xyz="-0.00099375 0.020202 -0.0010141"
+        rpy="0 0 0" />
+      <mass
+        value="0.092486" />
+      <inertia
+        ixx="1.2708E-05"
+        ixy="1.2271E-07"
+        ixz="8.6573E-08"
+        iyy="1.4484E-05"
+        iyz="-1.2243E-07"
+        izz="1.2708E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://FinalAssembly/meshes/wheel_FR.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://FinalAssembly/meshes/wheel_FR.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="wheel_FR_joint"
+    type="continuous">
+    <origin
+      xyz="1.4172 -0.91645 0.57898"
+      rpy="1.5708 0 0.89371" />
+    <parent
+      link="base_link" />
+    <child
+      link="wheel_FR" />
+    <axis
+      xyz="0 1 0" />
+  </joint>
+  <link
+    name="wheel_BL">
+    <inertial>
+      <origin
+        xyz="-0.00099375 -0.025175 -0.0010141"
+        rpy="0 0 0" />
+      <mass
+        value="0.092486" />
+      <inertia
+        ixx="1.2708E-05"
+        ixy="1.2271E-07"
+        ixz="8.6573E-08"
+        iyy="1.4484E-05"
+        iyz="-1.2243E-07"
+        izz="1.2708E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://FinalAssembly/meshes/wheel_BL.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://FinalAssembly/meshes/wheel_BL.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="wheel_BL_joint"
+    type="continuous">
+    <origin
+      xyz="1.2909 -0.91645 0.72369"
+      rpy="-1.5708 0 2.7724" />
+    <parent
+      link="base_link" />
+    <child
+      link="wheel_BL" />
+    <axis
+      xyz="0 1 0" />
+  </joint>
+  <link
+    name="wheel_BR">
+    <inertial>
+      <origin
+        xyz="-0.00099375 0.020202 -0.0010141"
+        rpy="0 0 0" />
+      <mass
+        value="0.092486" />
+      <inertia
+        ixx="1.2708E-05"
+        ixy="1.2271E-07"
+        ixz="8.6573E-08"
+        iyy="1.4484E-05"
+        iyz="-1.2243E-07"
+        izz="1.2708E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://FinalAssembly/meshes/wheel_BR.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://FinalAssembly/meshes/wheel_BR.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="wheel_BR_joint"
+    type="continuous">
+    <origin
+      xyz="1.2909 -0.91645 0.57898"
+      rpy="1.5708 0 -0.24899" />
+    <parent
+      link="base_link" />
+    <child
+      link="wheel_BR" />
+    <axis
+      xyz="0 1 0" />
+  </joint>
+  <link
+    name="1stArmjoint">
+    <inertial>
+      <origin
+        xyz="-3.5514E-07 7.3623E-10 0.011797"
+        rpy="0 0 0" />
+      <mass
+        value="0.012179" />
+      <inertia
+        ixx="2.8032E-06"
+        ixy="-1.1273E-10"
+        ixz="-7.4462E-11"
+        iyy="8.5365E-06"
+        iyz="2.6684E-10"
+        izz="7.6445E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://FinalAssembly/meshes/1stArmjoint.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.86667 0.9098 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://FinalAssembly/meshes/1stArmjoint.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="1stArmjoint_joint"
+    type="revolute">
+    <origin
+      xyz="1.4158 -0.9835 0.67364"
+      rpy="1.5708 -1.473 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="1stArmjoint" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="-1.57"
+      upper="1.57"
+      effort="1.5"
+      velocity="2" />
+  </joint>
+  <link
+    name="2ndArmjoint">
+    <inertial>
+      <origin
+        xyz="-0.023123 -1.4177E-05 0.027643"
+        rpy="0 0 0" />
+      <mass
+        value="0.012945" />
+      <inertia
+        ixx="4.4931E-06"
+        ixy="3.4581E-08"
+        ixz="2.6603E-07"
+        iyy="1.5004E-06"
+        iyz="-4.0065E-08"
+        izz="4.4087E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://FinalAssembly/meshes/2ndArmjoint.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.69804 0.69804 0.69804 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://FinalAssembly/meshes/2ndArmjoint.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="2ndArmjoint_joint"
+    type="revolute">
+    <origin
+      xyz="0 0 0.02873"
+      rpy="0.00068361 1.1133 -1.5703" />
+    <parent
+      link="1stArmjoint" />
+    <child
+      link="2ndArmjoint" />
+    <axis
+      xyz="0.00021348 1 -0.00024996" />
+    <limit
+      lower="-2.1"
+      upper="2.1"
+      effort="1.5"
+      velocity="2" />
+  </joint>
+  <link
+    name="3rdArmjoint">
+    <inertial>
+      <origin
+        xyz="-0.018001 -0.0086367 0.025975"
+        rpy="0 0 0" />
+      <mass
+        value="0.011195" />
+      <inertia
+        ixx="4.0348E-06"
+        ixy="-4.6007E-08"
+        ixz="3.0871E-06"
+        iyy="6.6984E-06"
+        iyz="-3.9856E-08"
+        izz="4.0311E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://FinalAssembly/meshes/3rdArmjoint.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.69804 0.69804 0.69804 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://FinalAssembly/meshes/3rdArmjoint.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="3rdArmjoint_joint"
+    type="revolute">
+    <origin
+      xyz="-0.037171 1.896E-05 0.044106"
+      rpy="3.1412 0.89342 -0.00052425" />
+    <parent
+      link="2ndArmjoint" />
+    <child
+      link="3rdArmjoint" />
+    <axis
+      xyz="0 1 0" />
+    <limit
+      lower="-2.1"
+      upper="2.1"
+      effort="1.5"
+      velocity="2" />
+  </joint>
+  <link
+    name="4thArmjoint">
+    <inertial>
+      <origin
+        xyz="0.00017937 -0.017017 -0.015061"
+        rpy="0 0 0" />
+      <mass
+        value="0.017672" />
+      <inertia
+        ixx="2.7393E-06"
+        ixy="-8.7302E-08"
+        ixz="6.1165E-08"
+        iyy="4.4737E-06"
+        iyz="1.771E-07"
+        izz="4.7609E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://FinalAssembly/meshes/4thArmjoint.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.86667 0.9098 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://FinalAssembly/meshes/4thArmjoint.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="4thArmjoint_joint"
+    type="revolute">
+    <origin
+      xyz="-0.043895 0 0.043935"
+      rpy="-0.25426 -0.0025395 -1.5683" />
+    <parent
+      link="3rdArmjoint" />
+    <child
+      link="4thArmjoint" />
+    <axis
+      xyz="1 0 0" />
+    <limit
+      lower="-2.1"
+      upper="2.1"
+      effort="1.5"
+      velocity="2" />
+  </joint>
+  <link
+    name="camera">
+    <inertial>
+      <origin
+        xyz="0.010572 4.4409E-16 -1.1102E-16"
+        rpy="0 0 0" />
+      <mass
+        value="0.00028447" />
+      <inertia
+        ixx="2.981E-08"
+        ixy="-1.195E-22"
+        ixz="1.5965E-22"
+        iyy="4.0308E-08"
+        iyz="1.2308E-23"
+        izz="4.0308E-08" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://FinalAssembly/meshes/camera.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.69804 0.69804 0.69804 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://FinalAssembly/meshes/camera.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="camera_joint"
+    type="fixed">
+    <origin
+      xyz="-4.9038E-05 -0.034476 0.0051795"
+      rpy="0 0.78543 -1.5708" />
+    <parent
+      link="4thArmjoint" />
+    <child
+      link="camera" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+  <link
+    name="leftclaw">
+    <inertial>
+      <origin
+        xyz="0.0077655 -0.015411 -0.0115"
+        rpy="0 0 0" />
+      <mass
+        value="0.005484" />
+      <inertia
+        ixx="1.5723E-06"
+        ixy="3.4253E-07"
+        ixz="1.9789E-07"
+        iyy="6.9245E-07"
+        iyz="-6.7944E-07"
+        izz="1.476E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://FinalAssembly/meshes/leftclaw.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.86667 0.9098 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://FinalAssembly/meshes/leftclaw.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="leftclaw_joint"
+    type="revolute">
+    <origin
+      xyz="0.011197 -0.027766 -0.027867"
+      rpy="0.26005 -0.081462 0.081435" />
+    <parent
+      link="4thArmjoint" />
+    <child
+      link="leftclaw" />
+    <axis
+      xyz="0 0.50022 -0.8659" />
+    <limit
+      lower="-0.35"
+      upper="1.57"
+      effort="1"
+      velocity="2" />
+  </joint>
+  <link
+    name="rightclaw">
+    <inertial>
+      <origin
+        xyz="-0.0074874 -0.014626 -0.011104"
+        rpy="0 0 0" />
+      <mass
+        value="0.0057599" />
+      <inertia
+        ixx="1.6641E-06"
+        ixy="-3.6872E-07"
+        ixz="-2.1301E-07"
+        iyy="7.289E-07"
+        iyz="-7.1911E-07"
+        izz="1.5583E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://FinalAssembly/meshes/rightclaw.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.86667 0.9098 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://FinalAssembly/meshes/rightclaw.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="rightclaw_joint"
+    type="revolute">
+    <origin
+      xyz="-0.011299 -0.027788 -0.02779"
+      rpy="0.2324 -0.23694 0.24387" />
+    <parent
+      link="4thArmjoint" />
+    <child
+      link="rightclaw" />
+    <axis
+      xyz="0 0.50022 -0.8659" />
+    <limit
+      lower="-0.35"
+      upper="1.57"
+      effort="1"
+      velocity="2" />
+  </joint>
+  <link
+    name="ultrasonic">
+    <inertial>
+      <origin
+        xyz="0.00014178 -0.075975 0.070591"
+        rpy="0 0 0" />
+      <mass
+        value="0.0034763" />
+      <inertia
+        ixx="2.3008E-07"
+        ixy="-1.0489E-11"
+        ixz="-6.5624E-12"
+        iyy="6.4554E-07"
+        iyz="-1.8705E-08"
+        izz="5.0046E-07" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://FinalAssembly/meshes/ultrasonic.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://FinalAssembly/meshes/ultrasonic.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="ultrasonic_joint"
+    type="fixed">
+    <origin
+      xyz="1.3717 -0.87872 0.67379"
+      rpy="1.5708 -1.5708 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="ultrasonic" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+</robot>

@@ -1,0 +1,44 @@
+Run 20261130-233536: 147 s simulated
+Wheel odometry vs ground truth: mean 0.6 cm, final 0.7 cm (mecanum slip accumulates; picks use the wrist camera, so they are not affected)
+pick blue: descend      : max tracking error  0.56 mm, at the end  0.06 mm
+pick blue: lift         : max tracking error  0.84 mm, at the end  0.14 mm
+place blue: lower       : max tracking error  0.90 mm, at the end  0.05 mm
+place blue: retreat     : max tracking error  0.83 mm, at the end  0.19 mm
+pick red: descend       : max tracking error  0.86 mm, at the end  0.02 mm
+pick red: lift          : max tracking error  0.80 mm, at the end  0.16 mm
+place red: lower        : max tracking error  0.54 mm, at the end  0.04 mm
+place red: retreat      : max tracking error  1.34 mm, at the end  0.34 mm
+Events:
+     -0.1 s  order received: move the red, blue boxes to shelf B
+      8.7 s  wrist camera, shelf A: red box at (0.37, 1.34), blue box at (0.37, 1.13)
+      8.8 s  decision: fetch the blue box next, the nearest on the list (blue 0.36 m, red 0.38 m)
+      8.8 s  sliding sideways to line up with the blue box (mecanum wheels)
+     10.4 s  driving up to shelf A until the ultrasonic reads 2.5 cm
+     17.1 s  hovering above the blue box: close-up check with the wrist camera
+     20.9 s  close-up check: the blue box is 1.1 cm from the first estimate; correcting the grasp
+     21.9 s  picking the blue box: gripper moves straight down (Jacobian IK)
+     28.9 s  holding the blue box
+     30.4 s  carrying the blue box to shelf B; looking for a free slot
+     41.9 s  position checked against the wall (ultrasonic): off by 0.5 cm from the Gazebo truth, heading +0.3 deg
+     50.4 s  wrist camera, shelf B: no boxes
+     50.4 s  shelf B: slots taken none, free 1, 2 -> decision: slot 1
+     52.5 s  sliding sideways to line up with slot 1
+     53.9 s  driving up to shelf B until the ultrasonic reads 2.5 cm
+     65.7 s  stored the blue box in slot 1
+     71.4 s  decision: fetch the red box next, the last one on the list
+     85.3 s  wrist camera, shelf A: red box at (0.37, 1.33)
+     85.4 s  sliding sideways to line up with the red box (mecanum wheels)
+     86.4 s  driving up to shelf A until the ultrasonic reads 2.5 cm
+     93.4 s  hovering above the red box: close-up check with the wrist camera
+     96.6 s  close-up check: the red box is 0.9 cm from the first estimate; correcting the grasp
+     97.6 s  picking the red box: gripper moves straight down (Jacobian IK)
+    104.6 s  holding the red box
+    106.3 s  carrying the red box to shelf B; looking for a free slot
+    117.9 s  position checked against the wall (ultrasonic): off by 0.9 cm from the Gazebo truth, heading +0.7 deg
+    125.9 s  wrist camera, shelf B: blue box at (2.63, 1.14)
+    125.9 s  shelf B: slots taken 1, free 2 -> decision: slot 2
+    127.9 s  sliding sideways to line up with slot 2
+    129.3 s  driving up to shelf B until the ultrasonic reads 2.5 cm
+    141.1 s  stored the red box in slot 2
+    146.9 s  order complete: stored blue, red (in that sequence)
+    146.9 s  mission complete

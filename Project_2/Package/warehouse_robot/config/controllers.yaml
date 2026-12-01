@@ -1,0 +1,44 @@
+# ros2_control controllers for Gazebo (gz_ros2_control). Units: rad, rad/s.
+controller_manager:
+  ros__parameters:
+    update_rate: 500  # Hz
+    use_sim_time: true
+
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+    arm_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+    gripper_controller:
+      type: position_controllers/JointGroupPositionController
+    wheel_controller:
+      type: velocity_controllers/JointGroupVelocityController
+
+# Arm: follows joint trajectories (from the Jacobian IK or named poses) by
+# interpolating between waypoints and commanding joint positions.
+arm_controller:
+  ros__parameters:
+    use_sim_time: true
+    joints: [arm_joint_1, arm_joint_2, arm_joint_3, arm_joint_4]
+    command_interfaces: [position]
+    state_interfaces: [position, velocity]
+    state_publish_rate: 50.0
+    action_monitor_rate: 20.0
+    allow_partial_joints_goal: false
+    constraints:
+      stopped_velocity_tolerance: 0.05
+      goal_time: 1.0
+
+# Gripper: /gripper_controller/commands [left, right] claw angles. The fingers are geared
+# together on the real gripper, so always send the same angle twice.
+# 0 = open (41 mm between the fingertips); 0.467 = fingertips touching.
+gripper_controller:
+  ros__parameters:
+    use_sim_time: true
+    joints: [left_claw_joint, right_claw_joint]
+
+# Wheels: /wheel_controller/commands [FL, FR, RL, RR] in rad/s, positive rolls forward.
+# The mecanum_drive node turns /cmd_vel into these.
+wheel_controller:
+  ros__parameters:
+    use_sim_time: true
+    joints: [wheel_fl_joint, wheel_fr_joint, wheel_rl_joint, wheel_rr_joint]

@@ -1,0 +1,59 @@
+FK validation: tool point (between the fingertips) at known joint angles
+Frame 0 = arm base; robot frame = base_footprint (floor under the chassis centre).
+Frame 0 in the robot frame: [61.75, -0.38, 102.15] mm
+
+Configuration 1: home, arm straight up: q = [0.0, 0.0, 0.0, 0.0] deg
+T_0^4 =
+  [  0.00000    1.00000    0.00000    0.00000]
+  [ -0.00000    0.00000    1.00000   -0.00000]
+  [  1.00000   -0.00000    0.00000    0.22621]
+  [  0.00000    0.00000    0.00000    1.00000]
+  tool in frame 0, DH:      [0.0, -0.0, 226.21] mm
+  tool in frame 0, by hand: [0.0, 0.0, 226.21] mm
+  tool in robot frame, DH:   [61.75, -0.38, 328.36] mm
+  tool in robot frame, URDF: [61.75, -0.38, 328.36] mm
+  tool in robot frame, Gazebo: [61.75, -0.38, 328.36] mm
+
+Configuration 2: arm straight out forward: q = [0.0, 90.0, 0.0, 0.0] deg
+T_0^4 =
+  [  1.00000    0.00000    0.00000    0.19748]
+  [  0.00000    0.00000    1.00000    0.00000]
+  [  0.00000   -1.00000    0.00000    0.02873]
+  [  0.00000    0.00000    0.00000    1.00000]
+  tool in frame 0, DH:      [197.48, 0.0, 28.73] mm
+  tool in frame 0, by hand: [197.48, 0.0, 28.73] mm
+  tool in robot frame, DH:   [259.23, -0.38, 130.88] mm
+  tool in robot frame, URDF: [259.23, -0.38, 130.88] mm
+  tool in robot frame, Gazebo: [259.23, -0.38, 130.88] mm
+
+Configuration 3: picking, gripper pointing down: q = [0.0, 45.0, 90.0, 45.0] deg
+T_0^4 =
+  [  0.00000   -1.00000    0.00000    0.08470]
+  [  0.00000   -0.00000    1.00000    0.00000]
+  [ -1.00000    0.00000    0.00000   -0.05209]
+  [  0.00000    0.00000    0.00000    1.00000]
+  tool in frame 0, DH:      [84.7, 0.0, -52.09] mm
+  tool in frame 0, by hand: [84.7, 0.0, -52.09] mm
+  tool in robot frame, DH:   [146.45, -0.38, 50.06] mm
+  tool in robot frame, URDF: [146.45, -0.38, 50.05] mm
+  tool in robot frame, Gazebo: [146.45, -0.38, 50.05] mm
+
+Configuration 4: base joint turned 90 deg left: q = [90.0, 30.0, 60.0, -30.0] deg
+T_0^4 =
+  [  0.00000   -0.00000   -1.00000    0.00000]
+  [  0.86603    0.50000    0.00000    0.15823]
+  [  0.50000   -0.86603    0.00000    0.11753]
+  [  0.00000    0.00000    0.00000    1.00000]
+  tool in frame 0, DH:      [0.0, 158.23, 117.53] mm
+  tool in frame 0, by hand: [0.0, 158.23, 117.53] mm
+  tool in robot frame, DH:   [61.75, 157.85, 219.68] mm
+  tool in robot frame, URDF: [61.75, 157.85, 219.68] mm
+  tool in robot frame, Gazebo: [61.75, 157.85, 219.68] mm
+
+Summary (position differences)
+pose        | |DH - by hand| | |DH - URDF| | |DH - Gazebo|
+----------------------------------------------------------
+home        |      0.0000 mm |   0.0053 mm |     0.005 mm
+fk_reach    |      0.0000 mm |   0.0054 mm |     0.005 mm
+fk_pick     |      0.0000 mm |   0.0069 mm |     0.007 mm
+fk_turned   |      0.0000 mm |   0.0044 mm |     0.004 mm
