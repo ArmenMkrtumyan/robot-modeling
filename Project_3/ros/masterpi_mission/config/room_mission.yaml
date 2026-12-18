@@ -1,0 +1,7 @@
+# Room mission settings that differ from the code's defaults (room_mission.py, PARAMETERS, lists and
+# explains every parameter). Add any of them here, or with mission_args.sh -p name:=value, to change it.
+room_mission:
+  ros__parameters:
+    output_dir: /ws/runs               # = ~/masterpi/ws/runs on the Jetson
+    max_speed: 0.18                    # m/s
+    max_turn: 0.6                      # rad/s

@@ -1,0 +1,27 @@
+# The cell of config/room_layout.yaml with three cubes and three places, for the tests.
+units: in
+source_box:
+  height: 3.5
+  width: 12.8
+  depth: 8.0
+  cubes:
+    blue: {offset: 3.2, inset: 0.6}
+    green: {offset: 0.0, inset: 0.6}
+    red: {offset: -3.2, inset: 0.6}
+place_box:
+  height: 4.5
+  width: 12.0
+  depth: 8.0
+  gap: 42.0
+  offset: 0.0
+  places:
+    - {offset: 3.0, inset: 1.5}
+    - {offset: 0.0, inset: 1.5}
+    - {offset: -3.0, inset: 1.5}
+start:
+  distance: 17.4
+  offset: 0.0
+tolerance:
+  height: 0.6
+  distance: 2.0
+  cube: 1.5
