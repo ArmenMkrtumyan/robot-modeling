@@ -8,7 +8,11 @@ to a goal position.
 | --- | --- |
 | ![Wagon camera image of the terminal](images/camera_view.png) | ![Green LiDAR returns around the train](images/rviz_lidar.png) |
 
-Videos: [teleoperation](videos/teleoperation.mp4) · [autonomous control](videos/autonomous.mp4)
+Videos: [teleoperation](
+https://github.com/user-attachments/assets/a173d71d-2e3b-434a-8ab5-2be8399a5c45
+) · [autonomous control](
+https://github.com/user-attachments/assets/ebd983c5-cb91-4ba4-b42f-3c05c4291550
+)
 
 ## How it works
 
