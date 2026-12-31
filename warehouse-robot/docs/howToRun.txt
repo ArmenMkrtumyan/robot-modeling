@@ -1,0 +1,4 @@
+cd masterpi-jetson-nano
+npm ci && npm run docs:build      # first time only: builds site/ (needs Node.js 22 or newer)
+cd site
+python3 -m http.server 8080 --bind 127.0.0.1

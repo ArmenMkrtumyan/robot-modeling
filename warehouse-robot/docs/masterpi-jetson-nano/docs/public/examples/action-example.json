@@ -1,0 +1,17 @@
+{
+  "name": "Single-joint review template",
+  "steps": [
+    {
+      "seconds": 0.75,
+      "pulses_us": {
+        "1": 1500
+      }
+    },
+    {
+      "seconds": 0.75,
+      "pulses_us": {
+        "1": 1525
+      }
+    }
+  ]
+}

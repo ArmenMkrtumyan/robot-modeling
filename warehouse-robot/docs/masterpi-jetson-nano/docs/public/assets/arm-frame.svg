@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" role="img" aria-labelledby="title desc">
+  <title id="title">Arm coordinate frame and link geometry</title>
+  <desc id="desc">Front, left, and up axes are shown from the arm base. A side view labels the shoulder, elbow, wrist, and tool position.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="5.6" refY="3.5" orient="auto">
+      <path d="M0 0 7 3.5 0 7Z" fill="#a95723"/>
+    </marker>
+    <style>
+      text{font-family:Arial,sans-serif}
+      .label{fill:#263346;font-size:15px;font-weight:700}
+      .note{fill:#556577;font-size:13px}
+      .axis{stroke:#a95723;stroke-width:2.5;fill:none;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="720" height="330" fill="#f5f7fa"/>
+  <rect x="24" y="24" width="326" height="282" rx="12" fill="#fff" stroke="#d7dfe7"/>
+  <rect x="370" y="24" width="326" height="282" rx="12" fill="#fff" stroke="#d7dfe7"/>
+  <text class="label" x="44" y="56">Base coordinates</text>
+  <text class="label" x="390" y="56">Side view</text>
+  <path d="m79 205 110-39 106 39-106 41Z" fill="#e8edf3" stroke="#c2ced9"/>
+  <ellipse cx="188" cy="203" rx="26" ry="10" fill="#d4deea"/>
+  <path class="axis" d="M188 198v-91"/>
+  <path class="axis" d="m188 198 85 26"/>
+  <path class="axis" d="m188 198-83 24"/>
+  <circle cx="188" cy="198" r="5" fill="#a95723"/>
+  <text class="label" x="197" y="107">+z up</text>
+  <text class="label" x="247" y="247">+x forward</text>
+  <text class="label" x="50" y="247">+y left</text>
+  <text class="note" x="44" y="283">Choose a fixed origin and record it.</text>
+  <path d="M396 246h270" stroke="#c6d0db" stroke-width="1.5"/>
+  <path d="M435 245v-39l65-67 64 28 49-21" fill="none" stroke="#526a83" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#fff" stroke="#526a83" stroke-width="3">
+    <circle cx="435" cy="206" r="7"/>
+    <circle cx="500" cy="139" r="7"/>
+    <circle cx="564" cy="167" r="7"/>
+  </g>
+  <circle cx="613" cy="146" r="6" fill="#a95723"/>
+  <text class="note" x="402" y="190">Shoulder</text>
+  <text class="note" x="482" y="123">Elbow</text>
+  <text class="note" x="545" y="192">Wrist</text>
+  <text class="note" x="621" y="150">Tool</text>
+  <text class="note" x="390" y="283">Diagram shows geometry, independent of scale.</text>
+</svg>

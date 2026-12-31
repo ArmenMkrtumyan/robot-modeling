@@ -1,0 +1,4 @@
+node_modules/
+site/
+docs/.vitepress/cache/
+__pycache__/

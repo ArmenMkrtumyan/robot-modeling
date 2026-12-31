@@ -1,0 +1,112 @@
+
+DH parameters
+=============
+Standard DH. Zero pose = arm straight up; positive theta2..theta4 tilt the arm forward.
+Frame 0 is on the base-rotation axis at the top of the chassis, 61.8 mm ahead of and 102.2 mm above the floor point under the chassis centre.
+ i |          theta_i |   d_i (m) |   a_i (m) |  alpha_i
+--------------------------------------------------------
+ 1 |           theta1 |  0.028730 |         0 |  -90 deg
+ 2 |    theta2 - pi/2 |         0 |  0.057680 |    0 deg
+ 3 |           theta3 |         0 |  0.062110 |    0 deg
+ 4 |           theta4 |         0 |  0.077690 |    0 deg
+d1 = 0.02873, a2 = 0.05768, a3 = 0.06211, a4 = 0.07769 m (a4 reaches the grasp point, 15 mm behind the fingertips).
+
+Link transformations
+====================
+
+A1 =
+⎡cos(θ₁)  0   -sin(θ₁)  0 ⎤
+⎢                         ⎥
+⎢sin(θ₁)  0   cos(θ₁)   0 ⎥
+⎢                         ⎥
+⎢   0     -1     0      d₁⎥
+⎢                         ⎥
+⎣   0     0      0      1 ⎦
+
+A2 =
+⎡sin(θ₂)   cos(θ₂)  0  a₂⋅sin(θ₂) ⎤
+⎢                                 ⎥
+⎢-cos(θ₂)  sin(θ₂)  0  -a₂⋅cos(θ₂)⎥
+⎢                                 ⎥
+⎢   0         0     1       0     ⎥
+⎢                                 ⎥
+⎣   0         0     0       1     ⎦
+
+A3 =
+⎡cos(θ₃)  -sin(θ₃)  0  a₃⋅cos(θ₃)⎤
+⎢                                ⎥
+⎢sin(θ₃)  cos(θ₃)   0  a₃⋅sin(θ₃)⎥
+⎢                                ⎥
+⎢   0        0      1      0     ⎥
+⎢                                ⎥
+⎣   0        0      0      1     ⎦
+
+A4 =
+⎡cos(θ₄)  -sin(θ₄)  0  a₄⋅cos(θ₄)⎤
+⎢                                ⎥
+⎢sin(θ₄)  cos(θ₄)   0  a₄⋅sin(θ₄)⎥
+⎢                                ⎥
+⎢   0        0      1      0     ⎥
+⎢                                ⎥
+⎣   0        0      0      1     ⎦
+
+Final transformation T_0^4
+==========================
+
+T04 =
+⎡sin(θ₂ + θ₃ + θ₄)⋅cos(θ₁)  cos(θ₁)⋅cos(θ₂ + θ₃ + θ₄)  -sin(θ₁)  (a₂⋅sin(θ₂) + a₃⋅sin(θ₂ + θ₃) + a₄⋅sin(θ₂ + θ₃ + θ₄))⋅cos(θ₁)⎤
+⎢                                                                                                                             ⎥
+⎢sin(θ₁)⋅sin(θ₂ + θ₃ + θ₄)  sin(θ₁)⋅cos(θ₂ + θ₃ + θ₄)  cos(θ₁)   (a₂⋅sin(θ₂) + a₃⋅sin(θ₂ + θ₃) + a₄⋅sin(θ₂ + θ₃ + θ₄))⋅sin(θ₁)⎥
+⎢                                                                                                                             ⎥
+⎢    cos(θ₂ + θ₃ + θ₄)         -sin(θ₂ + θ₃ + θ₄)         0        a₂⋅cos(θ₂) + a₃⋅cos(θ₂ + θ₃) + a₄⋅cos(θ₂ + θ₃ + θ₄) + d₁   ⎥
+⎢                                                                                                                             ⎥
+⎣            0                          0                 0                                    1                              ⎦
+
+T04 at the home pose (all zero, arm straight up) =
+⎡ 0   1.0   0      0   ⎤
+⎢                      ⎥
+⎢ 0    0   1.0     0   ⎥
+⎢                      ⎥
+⎢1.0   0    0   0.22621⎥
+⎢                      ⎥
+⎣ 0    0    0     1.0  ⎦
+Check: the tool is straight above frame 0 at d1 + a2 + a3 + a4 = 0.22621 m, with x4 pointing up along the gripper.
+
+Geometric Jacobian (6x4, frame 0)
+=================================
+Column i = [z_(i-1) x (o_4 - o_(i-1)) ; z_(i-1)] for revolute joints.
+
+J =
+⎡-(a₂⋅sin(θ₂) + a₃⋅sin(θ₂ + θ₃) + a₄⋅sin(θ₂ + θ₃ + θ₄))⋅sin(θ₁)  (a₂⋅cos(θ₂) + a₃⋅cos(θ₂ + θ₃) + a₄⋅cos(θ₂ + θ₃ + θ₄))⋅cos(θ₁)  (a₃⋅cos(θ₂ + θ₃) + a₄⋅cos(θ₂ + θ₃ + θ₄))⋅cos(θ₁)  a₄⋅cos(θ₁)⋅cos(θ₂ + θ₃ + θ₄)⎤
+⎢                                                                                                                                                                                                             ⎥
+⎢(a₂⋅sin(θ₂) + a₃⋅sin(θ₂ + θ₃) + a₄⋅sin(θ₂ + θ₃ + θ₄))⋅cos(θ₁)   (a₂⋅cos(θ₂) + a₃⋅cos(θ₂ + θ₃) + a₄⋅cos(θ₂ + θ₃ + θ₄))⋅sin(θ₁)  (a₃⋅cos(θ₂ + θ₃) + a₄⋅cos(θ₂ + θ₃ + θ₄))⋅sin(θ₁)  a₄⋅sin(θ₁)⋅cos(θ₂ + θ₃ + θ₄)⎥
+⎢                                                                                                                                                                                                             ⎥
+⎢                              0                                     -a₂⋅sin(θ₂) - a₃⋅sin(θ₂ + θ₃) - a₄⋅sin(θ₂ + θ₃ + θ₄)           -a₃⋅sin(θ₂ + θ₃) - a₄⋅sin(θ₂ + θ₃ + θ₄)          -a₄⋅sin(θ₂ + θ₃ + θ₄)    ⎥
+⎢                                                                                                                                                                                                             ⎥
+⎢                              0                                                           -sin(θ₁)                                                 -sin(θ₁)                                -sin(θ₁)          ⎥
+⎢                                                                                                                                                                                                             ⎥
+⎢                              0                                                            cos(θ₁)                                                 cos(θ₁)                                 cos(θ₁)           ⎥
+⎢                                                                                                                                                                                                             ⎥
+⎣                              1                                                               0                                                       0                                       0              ⎦
+
+Task Jacobian for inverse kinematics (4x4)
+==========================================
+The arm has no wrist roll, so the IK controls x = [x, y, z, phi], with gripper angle phi = theta2 + theta3 + theta4 (rotation about the parallel axes z1 = z2 = z3). Its rows are the three linear rows of J plus dphi/dtheta = [0, 1, 1, 1].
+
+J_task =
+⎡-(a₂⋅sin(θ₂) + a₃⋅sin(θ₂ + θ₃) + a₄⋅sin(θ₂ + θ₃ + θ₄))⋅sin(θ₁)  (a₂⋅cos(θ₂) + a₃⋅cos(θ₂ + θ₃) + a₄⋅cos(θ₂ + θ₃ + θ₄))⋅cos(θ₁)  (a₃⋅cos(θ₂ + θ₃) + a₄⋅cos(θ₂ + θ₃ + θ₄))⋅cos(θ₁)  a₄⋅cos(θ₁)⋅cos(θ₂ + θ₃ + θ₄)⎤
+⎢                                                                                                                                                                                                             ⎥
+⎢(a₂⋅sin(θ₂) + a₃⋅sin(θ₂ + θ₃) + a₄⋅sin(θ₂ + θ₃ + θ₄))⋅cos(θ₁)   (a₂⋅cos(θ₂) + a₃⋅cos(θ₂ + θ₃) + a₄⋅cos(θ₂ + θ₃ + θ₄))⋅sin(θ₁)  (a₃⋅cos(θ₂ + θ₃) + a₄⋅cos(θ₂ + θ₃ + θ₄))⋅sin(θ₁)  a₄⋅sin(θ₁)⋅cos(θ₂ + θ₃ + θ₄)⎥
+⎢                                                                                                                                                                                                             ⎥
+⎢                              0                                     -a₂⋅sin(θ₂) - a₃⋅sin(θ₂ + θ₃) - a₄⋅sin(θ₂ + θ₃ + θ₄)           -a₃⋅sin(θ₂ + θ₃) - a₄⋅sin(θ₂ + θ₃ + θ₄)          -a₄⋅sin(θ₂ + θ₃ + θ₄)    ⎥
+⎢                                                                                                                                                                                                             ⎥
+⎣                              0                                                               1                                                       1                                       1              ⎦
+
+det(J_task) =
+a₂⋅a₃⋅(a₂⋅sin(θ₂) + a₃⋅sin(θ₂ + θ₃) + a₄⋅sin(θ₂ + θ₃ + θ₄))⋅sin(θ₃)
+Singular poses: det = 0 when sin(theta3) = 0 (elbow straight or folded) or when the tool point lies on the base-rotation axis (zero horizontal reach).
+Inverse kinematics: qdot = J_task^-1 xdot, integrated q(k+1) = q(k) + qdot dt (scripts/ik_validation.py).
+
+Check against the numeric code the robot runs
+=============================================
+100 random poses: max |T04 difference| = 4.4e-16, max |J difference| = 6.1e-17.

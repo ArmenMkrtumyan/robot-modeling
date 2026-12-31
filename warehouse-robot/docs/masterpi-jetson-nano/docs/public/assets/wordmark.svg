@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 205 39">
+  <g transform="translate(1 2)" fill="none" stroke="#c3682d" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="7" y="7" width="21" height="21" rx="3.3"/>
+    <path d="M12 3v4m5.5-4v4M23 3v4m-11 21v4m5.5-4v4m5.5-4v4M3 12h4m-4 5.5h4M3 23h4m21-11h4m-4 5.5h4M28 23h4"/>
+    <path d="m12 22 5.5-9 5.5 9m-8.8-2.7h6.6"/>
+  </g>
+  <text x="43" y="21" fill="#c3682d" font-family="Arial, sans-serif" font-size="23" font-weight="700" letter-spacing="-.7">MasterPi</text>
+  <text x="44" y="33" fill="#a96740" font-family="Arial, sans-serif" font-size="8" font-weight="700" letter-spacing="1.62">JETSON NANO EDITION</text>
+</svg>
