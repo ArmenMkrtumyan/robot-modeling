@@ -23,7 +23,7 @@ https://github.com/user-attachments/assets/ebd983c5-cb91-4ba4-b42f-3c05c4291550
 ## Files
 
 - `car/`: ROS 2 source package, robot meshes, controllers, sensors and maps.
-- `videos/`: recordings of teleoperation and autonomous control.
+- `videos/`: short recordings of teleoperation and autonomous control.
 - `plots/recorded_run/`: [position graph](plots/recorded_run/pose.png), measured CSV and success result from the recorded autonomous run.
 - `images/`: the pictures in this README.
 
@@ -93,11 +93,3 @@ with **0.2486 m error in 112.62 simulation seconds**. New runs save results unde
 ![Position over time and path of the recorded run](plots/recorded_run/pose.png)
 
 The train turns toward the goal and then follows an almost diagonal path.
-
-## Challenges
-
-- Getting LiDAR to work in both Gazebo and RViz.
-- Aligning the CAD assembly toward +X and defining consistent joint frames for Gazebo.
-- Fitting the chassis, wheels and front steering mechanism within the target dimensions.
-- Rechecking joint axes and masses after the export settings reset between SW2URDF runs.
-- Creating the custom maps.
